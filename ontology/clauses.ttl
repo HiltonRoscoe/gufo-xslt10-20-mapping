@@ -5,5 +5,133 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/xslt10#clauses> a owl:Ontology ;
-    dc:title "gUFO-XSLT 1.0 and 2.0 mapping clause manifest"@en ;
-    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. No leaves yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    dc:title "XSLT 1.0 and 2.0 mapping clause manifest"@en ;
+    rdfs:comment "Leaves for the deltas. Numbers and headings only. Not part of the reasoned ontology."@en .
+
+xslt10:Clause-1_0_1 a cov:Clause ;
+    cov:clauseNumber "1.0-1" ;
+    cov:clauseTitle "XSLT 1.0 language"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-1 XSLT 1.0 language"@en .
+
+xslt10:Clause-1_0_1_tree a cov:Clause ;
+    cov:clauseNumber "1.0-1-tree" ;
+    cov:clauseTitle "Source tree into a result tree"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-1-tree Source tree into a result tree"@en .
+
+xslt10:Clause-1_0_2_2 a cov:Clause ;
+    cov:clauseNumber "1.0-2.2" ;
+    cov:clauseTitle "Stylesheet element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-2.2 Stylesheet element"@en .
+
+xslt10:Clause-1_0_2_6_2 a cov:Clause ;
+    cov:clauseNumber "1.0-2.6.2" ;
+    cov:clauseTitle "Stylesheet import"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-2.6.2 Stylesheet import"@en .
+
+xslt10:Clause-1_0_7_6_2 a cov:Clause ;
+    cov:clauseNumber "1.0-7.6.2" ;
+    cov:clauseTitle "Attribute value templates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-7.6.2 Attribute value templates"@en .
+
+xslt10:Clause-1_0_11_1 a cov:Clause ;
+    cov:clauseNumber "1.0-11.1" ;
+    cov:clauseTitle "Result tree fragments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-11.1 Result tree fragments"@en .
+
+xslt10:Clause-1_0_15 a cov:Clause ;
+    cov:clauseNumber "1.0-15" ;
+    cov:clauseTitle "Fallback"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0-15 Fallback"@en .
+
+xslt10:Clause-2_0_1_1 a cov:Clause ;
+    cov:clauseNumber "2.0-1.1" ;
+    cov:clauseTitle "XSLT 2.0 language"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-1.1 XSLT 2.0 language"@en .
+
+xslt10:Clause-2_0_2_3 a cov:Clause ;
+    cov:clauseNumber "2.0-2.3" ;
+    cov:clauseTitle "Initiating a transformation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-2.3 Initiating a transformation"@en .
+
+xslt10:Clause-2_0_3 a cov:Clause ;
+    cov:clauseNumber "2.0-3" ;
+    cov:clauseTitle "Stylesheet structure"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-3 Stylesheet structure"@en .
+
+xslt10:Clause-2_0_3_6 a cov:Clause ;
+    cov:clauseNumber "2.0-3.6" ;
+    cov:clauseTitle "Stylesheet element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-3.6 Stylesheet element"@en .
+
+xslt10:Clause-2_0_3_10_3 a cov:Clause ;
+    cov:clauseNumber "2.0-3.10.3" ;
+    cov:clauseTitle "Stylesheet import"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-3.10.3 Stylesheet import"@en .
+
+xslt10:Clause-2_0_5_6 a cov:Clause ;
+    cov:clauseNumber "2.0-5.6" ;
+    cov:clauseTitle "Attribute value templates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-5.6 Attribute value templates"@en .
+
+xslt10:Clause-2_0_9_1 a cov:Clause ;
+    cov:clauseNumber "2.0-9.1" ;
+    cov:clauseTitle "Variables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-9.1 Variables"@en .
+
+xslt10:Clause-2_0_18_2_3 a cov:Clause ;
+    cov:clauseNumber "2.0-18.2.3" ;
+    cov:clauseTitle "Fallback"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0-18.2.3 Fallback"@en .
+
+xslt10:Clause-3_0_3_5 a cov:Clause ;
+    cov:clauseNumber "3.0-3.5" ;
+    cov:clauseTitle "Package"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.0-3.5 Package"@en .

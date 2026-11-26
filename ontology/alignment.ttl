@@ -1,0 +1,70 @@
+@prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# markup:alignsWith is declared in https://hiltonroscoe.com/ns/gufo/markup#.
+# This module does not redeclare it and does not import the 3.0 ontology.
+# Each triple names the axiom that blocks the subclass.
+# The 2.0 variable and the 2.0 fallback name that axiom in an rdfs:comment
+# on the alignment triple.
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XSLT 1.0 and 2.0 alignment"@en ;
+    rdfs:comment "Local classes aligned with XSLT 3.0 classes whose owner axiom is false of the older construct."@en .
+
+# Axiom: xslt30:Xslt30Language is the language of 8 June 2017, and the owner
+# states that this class is not the 1999 language.
+xslt10:Xslt10Language markup:alignsWith xslt30:Xslt30Language .
+
+# Axiom: the same definition is false of the 2.0 language. The owner states
+# that the class is not the 2007 language. The pinned edition is 30 March 2021.
+xslt10:Xslt20Language markup:alignsWith xslt30:Xslt30Language .
+
+# Axiom: xslt30:Stylesheet is one top-level package plus library packages,
+# and xslt30:hasTopLevelPackage ranges over xslt30:Package.
+xslt10:Xslt10Stylesheet markup:alignsWith xslt30:Stylesheet .
+
+# Axiom: section 3 defines modules, and hasTopLevelPackage ranges over Package.
+xslt10:Xslt20Stylesheet markup:alignsWith xslt30:Stylesheet .
+
+# Axiom: xslt30:hasStylesheet ranges over the package stylesheet, and
+# xslt30:hasPrincipalSource ranges over xdm:DocumentNode.
+xslt10:Xslt10Transformation markup:alignsWith xslt30:Transformation .
+
+# Axiom: xslt30:hasStylesheet ranges over xslt30:Stylesheet, the package assembly.
+xslt10:Xslt20Transformation markup:alignsWith xslt30:Transformation .
+
+# Axiom: xslt30:bindsSequence ranges over xdm:Sequence.
+xslt10:Xslt10Variable markup:alignsWith xslt30:Variable .
+
+# The false sequence axiom is the rdfs:comment on this triple.
+xslt10:Xslt20Variable markup:alignsWith xslt30:Variable .
+[] a owl:Axiom ;
+    owl:annotatedSource xslt10:Xslt20Variable ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xslt30:Variable ;
+    rdfs:comment "This owner axiom is false: xslt30:bindsSequence ranges over xdm:Sequence, and the xslt30:Variable comment says the bound value is an XDM sequence. xdm:Item is a node, a function item, or an atomic value, and xdm:Sequence may hold a function item. Section 9 binds a sequence of nodes and atomic values under the XDM Second Edition of 14 December 2010. That range is false of this binding. Not a subclass of xslt30:Variable, xdm:ElementNode, or xdm:Sequence." .
+
+# Axiom: the owner states that the variable part of xslt30:ValueTemplate is xpath31:Expression.
+xslt10:Xslt10AttributeValueTemplate markup:alignsWith xslt30:AttributeValueTemplate .
+
+# Axiom: the same statement is false of an XPath 2.0 expression.
+xslt10:Xslt20AttributeValueTemplate markup:alignsWith xslt30:AttributeValueTemplate .
+
+# Axiom: xslt30:Instruction is a subclass of xdm:ElementNode.
+xslt10:Xslt10Fallback markup:alignsWith xslt30:Fallback .
+
+# The false sequence axiom is the rdfs:comment on this triple.
+xslt10:Xslt20Fallback markup:alignsWith xslt30:Fallback .
+[] a owl:Axiom ;
+    owl:annotatedSource xslt10:Xslt20Fallback ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xslt30:Fallback ;
+    rdfs:comment "This owner axiom is false: the xslt30:Fallback comment says the result is an XDM sequence or an XDM node. That sequence is xdm:Sequence. xdm:Item is a node, a function item, or an atomic value, and xdm:Sequence may hold a function item. Section 18.2.3 returns a sequence-constructor result or an empty sequence, and section 9 limits that value to nodes and atomic values. Not a subclass of xslt30:Fallback, xslt30:Instruction, or xdm:ElementNode." .
+
+# Axiom: xslt30:Declaration is a subclass of xdm:ElementNode.
+xslt10:Xslt10Import markup:alignsWith xslt30:Import .

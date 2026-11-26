@@ -8,16 +8,22 @@
     owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-XSLT 1.0 and 2.0 mapping spine"@en ;
     rdfs:comment """
-        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
-        No domain class is declared. Before the first axiom of a construct,
-        write the reference decision in this comment. Add classes from
-        docs/clause-map.md. Do not add a gufo:Kind of gufo:Object to give
-        the spine a class. Follow gufo-harness/docs/gufo-use-rules.md for
-        the gUFO stereotype of each class. Do not paste specification text.
-        Publication, formal language, constraint, violation, amends, and alignsWith
-        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        Mapping spine. No domain class is declared in this file.
+        Imports are gUFO and markup only. markup:alignsWith stays declared in markup.
+        This file does not import https://hiltonroscoe.com/ns/gufo/xslt30#,
+        the citation vocabulary, the coverage vocabulary, XDM, XPath, XML, or Namespaces.
+        Modeled edition, read from the XSLT 3.0 spine at fb3db86aef7b8f7ea6243ddba17ce00bbc6c8b53:
+        XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017.
+        Cited edition of the 1.0 pin: XSL Transformations (XSLT) Version 1.0, W3C Recommendation 16 November 1999.
+        Cited edition of the 2.0 pin: XSL Transformations (XSLT) Version 2.0 (Second Edition), W3C Recommendation 30 March 2021 (Amended by W3C).
+        The strings differ. Neither cited entry is an implementation-defined alternative.
+        Not an import of the 3.0 ontology. Not a subclass of a 3.0 class.
+        Where no 3.0 owner axiom is false, coverage uses the 3.0 IRI.
+        Where an older axiom is false of the 3.0 class, the class is local and alignsWith names the axiom.
+        The clause map is docs/clause-map.md, written before those axioms.
         xslt10:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
     """@en .
 
 xslt10:specQuote a owl:AnnotationProperty ;

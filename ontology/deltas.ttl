@@ -1,0 +1,157 @@
+@prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows are in docs/clause-map.md and in the spine comment.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xslt30#.
+# It does not subclass a 3.0 class. It does not import XDM, XPath, XML,
+# Namespaces, the citation vocabulary, or the coverage vocabulary.
+# Each class names the 3.0 axiom that is false. Alignment is in alignment.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#deltas> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XSLT 1.0 and 2.0 mapping deltas"@en ;
+    rdfs:comment "Classes whose 3.0 owner axiom is false. The 3.0 IRIs that stay in use are in same-construct.ttl."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# 1.0-1. New class. The definition of xslt30:Xslt30Language is the language
+# of 8 June 2017, and the owner states that the class is not the 1999 language.
+# Not a subclass. Not an import.
+xslt10:Xslt10Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XSLT 1.0"@en ;
+    skos:definition "The formal language stated by the XSLT recommendation of 16 November 1999."@en ;
+    cov:clauseNumber "1.0-1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The owner definition of xslt30:Xslt30Language is the language of the recommendation of 8 June 2017, and the owner states that this class is not the 1999 language. That definition is false of this language. Not a subclass of that class."@en ;
+    owl:disjointWith xslt10:Xslt20Language ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-1.1. The same definition is false of the 2.0 language. The owner
+# states that the class is not the 2007 language. The pinned edition is
+# the Second Edition of 30 March 2021, which states that 2.0 language.
+xslt10:Xslt20Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XSLT 2.0"@en ;
+    skos:definition "The formal language stated by the XSLT 2.0 recommendation of 30 March 2021."@en ;
+    cov:clauseNumber "2.0-1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The owner definition of xslt30:Xslt30Language is the language of 8 June 2017, and the owner states that this class is not the 2007 language. That definition is false of the language stated by the Second Edition of 30 March 2021. Not a subclass of that class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 1.0-2.2. hasTopLevelPackage ranges over Package. StylesheetModule is a
+# subclass of xdm:ElementNode, which is false of a section 3 node.
+xslt10:Xslt10Stylesheet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 1.0 stylesheet"@en ;
+    skos:definition "The xsl:stylesheet or xsl:transform element that carries the template rules of one XSLT 1.0 stylesheet."@en ;
+    cov:clauseNumber "1.0-2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. xslt30:Stylesheet is defined as one top-level package together with the library packages reached from it, and xslt30:hasTopLevelPackage ranges over xslt30:Package. Section 2.2 is not a package. xslt30:StylesheetModule is a subclass of xdm:ElementNode, which is false of a node in the data model of section 3. Not a subclass of either class. The stylesheet is not the transformation event."@en ;
+    owl:disjointWith xslt10:Xslt10Transformation , xslt10:Xslt20Stylesheet ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-3. The section 3 definition is one or more modules, not a package.
+# The module element itself is xslt30:StandardStylesheetModule.
+xslt10:Xslt20Stylesheet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 2.0 stylesheet"@en ;
+    skos:definition "One or more stylesheet modules of the language of 30 March 2021, assembled by expanding import and include from a principal module."@en ;
+    cov:clauseNumber "2.0-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Section 3 defines a stylesheet as one or more stylesheet modules. xslt30:Stylesheet is one top-level package plus library packages, and xslt30:hasTopLevelPackage ranges over xslt30:Package. The pinned Second Edition defines no package. Not a subclass of xslt30:Stylesheet. The module element is a separate construct and uses the 3.0 IRI."@en ;
+    owl:disjointWith xslt10:Xslt20Transformation ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 1.0-1-tree. hasStylesheet ranges over the package stylesheet.
+# hasPrincipalSource ranges over an XDM document node.
+xslt10:Xslt10Transformation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "XSLT 1.0 transformation"@en ;
+    skos:definition "An event in which a processor applies one stylesheet of the language of 16 November 1999 to one source tree and builds one result tree."@en ;
+    cov:clauseNumber "1.0-1-tree" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. xslt30:hasStylesheet ranges over xslt30:Stylesheet, the package assembly, which is false of the stylesheet in section 2.2. xslt30:hasPrincipalSource ranges over xdm:DocumentNode, which is false of the one source tree in the data model of section 3. The owner states that a result tree is a document node and therefore a sequence, so the range of xslt30:hasPrincipalResult is not the axiom treated as false."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-2.3. The false axiom is the package range of hasStylesheet.
+# A raw sequence result and a secondary result are not claimed as false.
+xslt10:Xslt20Transformation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "XSLT 2.0 transformation"@en ;
+    skos:definition "An event in which a processor applies one stylesheet of the language of 30 March 2021, assembled from modules by import and include."@en ;
+    cov:clauseNumber "2.0-2.3" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Section 2.3 controls the event with stylesheet modules assembled by expanding xsl:import and xsl:include. xslt30:hasStylesheet ranges over xslt30:Stylesheet, defined as a package assembly. That range is false of this event. An empty initial context and a secondary result are allowed by this edition, so a result-tree-only axiom is not claimed."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 1.0-11.1. bindsSequence ranges over an XDM sequence.
+xslt10:Xslt10Variable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 1.0 variable"@en ;
+    skos:definition "A named binding in the language of 16 November 1999 whose value is a result tree fragment, a string, a number, a boolean, or a node-set."@en ;
+    cov:clauseNumber "1.0-11.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. xslt30:Variable binds a name to one sequence, and xslt30:bindsSequence ranges over xdm:Sequence. Section 11.1 binds a result tree fragment or one of the four XPath 1.0 types. That range is false of this binding. xslt30:Declaration is a subclass of xdm:ElementNode, which is also false of the element in the data model of section 3."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 1.0-7.6.2. The variable part is xpath31:Expression on the 3.0 class.
+xslt10:Xslt10AttributeValueTemplate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 1.0 attribute value template"@en ;
+    skos:definition "An attribute value in the language of 16 November 1999 that alternates fixed text with an XPath expression and converts that expression to a string."@en ;
+    cov:clauseNumber "1.0-7.6.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The owner states that the expression inside a variable part of xslt30:ValueTemplate is xpath31:Expression. xslt30:AttributeValueTemplate is a subclass of that value template. Section 7.6.2 converts the expression with the string function, and section 4 uses the XPath of 16 November 1999. That statement is false of this template."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-5.6. The variable part is an XPath 2.0 expression, not xpath31:Expression.
+xslt10:Xslt20AttributeValueTemplate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 2.0 attribute value template"@en ;
+    skos:definition "An attribute value in the language of 30 March 2021 that alternates fixed text with an XPath 2.0 expression."@en ;
+    cov:clauseNumber "2.0-5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The owner states that the expression inside a variable part of xslt30:ValueTemplate is xpath31:Expression. Section 5.6 encloses an XPath expression of this recommendation, which cites XPath 2.0 Second Edition of 14 December 2010. That statement is false of this template. Not a subclass of xslt30:AttributeValueTemplate."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-9.1. bindsSequence ranges over xdm:Sequence. That sequence may hold a
+# function item. Section 9 limits the value to nodes and atomic values.
+# This is not xslt10:Xslt10Variable. Not a subclass of xslt30:Variable,
+# xdm:ElementNode, or xdm:Sequence.
+xslt10:Xslt20Variable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 2.0 variable"@en ;
+    skos:definition "A named binding in the language of 30 March 2021 whose value is a sequence of nodes, atomic values, or both."@en ;
+    cov:clauseNumber "2.0-9.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. xslt30:bindsSequence ranges over xdm:Sequence, and the xslt30:Variable comment says the bound value is an XDM sequence. xdm:Item is a node, a function item, or an atomic value, and xdm:Sequence may hold a function item. Section 9 binds a sequence of nodes and atomic values under the XDM Second Edition of 14 December 2010. That range is false of this binding. Not a subclass of xslt30:Variable, xdm:ElementNode, or xdm:Sequence. xslt10:Xslt10Variable binds a result tree fragment or an XPath 1.0 type and is not this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 1.0-15. Instruction is a subclass of xdm:ElementNode.
+xslt10:Xslt10Fallback a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 1.0 fallback"@en ;
+    skos:definition "An instruction of the language of 16 November 1999 whose template is instantiated when the processor does not implement the surrounding instruction."@en ;
+    cov:clauseNumber "1.0-15" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. xslt30:Fallback is a subclass of xslt30:Instruction, and xslt30:Instruction is a subclass of xdm:ElementNode. The owner states that the result of the instruction is an XDM sequence or an XDM node. Section 15 instantiates a template. The element is a node of the data model of section 3, so the element-node subclass is false."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-18.2.3. The owner comment says the result is an XDM sequence or an
+# XDM node. That sequence may hold a function item. This is not
+# xslt10:Xslt10Fallback. Not a subclass of xslt30:Fallback,
+# xslt30:Instruction, or xdm:ElementNode.
+xslt10:Xslt20Fallback a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 2.0 fallback"@en ;
+    skos:definition "An instruction of the language of 30 March 2021 whose recovery content yields a sequence-constructor result when fallback is performed and an empty sequence when it is not."@en ;
+    cov:clauseNumber "2.0-18.2.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The xslt30:Fallback comment says the result is an XDM sequence or an XDM node. That sequence is xdm:Sequence. xdm:Item is a node, a function item, or an atomic value, and xdm:Sequence may hold a function item. Section 18.2.3 returns the sequence-constructor result or an empty sequence, and section 9 limits that value to nodes and atomic values. That sequence axiom is false of this instruction. Not a subclass of xslt30:Fallback, xslt30:Instruction, or xdm:ElementNode. xslt10:Xslt10Fallback is not this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 1.0-2.6.2. Declaration is a subclass of xdm:ElementNode.
+# The precedence rule itself matches xslt30:Import.
+xslt10:Xslt10Import a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 1.0 import"@en ;
+    skos:definition "A top-level element of the language of 16 November 1999 that incorporates another stylesheet at a lower precedence than the importing stylesheet."@en ;
+    cov:clauseNumber "1.0-2.6.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Section 2.6.2 gives the importing stylesheet precedence over the imported stylesheet, which matches the lower import precedence of xslt30:Import. xslt30:Declaration is a subclass of xdm:ElementNode. That subclass is false of an xsl:import element in the data model of section 3. Not a subclass of xslt30:Import."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .

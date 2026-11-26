@@ -1,9 +1,90 @@
 @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/xslt10#coverage> a owl:Ontology ;
-    dc:title "gUFO-XSLT 1.0 and 2.0 mapping clause coverage"@en ;
-    rdfs:comment "One registry entry per manifest leaf. No entries yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    dc:title "XSLT 1.0 and 2.0 mapping clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xslt10:Coverage-1_0_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10Language .
+
+xslt10:Coverage-1_0_1_tree a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-1-tree" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10Transformation .
+
+xslt10:Coverage-1_0_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10Stylesheet .
+
+xslt10:Coverage-1_0_2_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-2.6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10Import .
+
+xslt10:Coverage-1_0_7_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-7.6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10AttributeValueTemplate .
+
+xslt10:Coverage-1_0_11_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-11.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10Variable .
+
+xslt10:Coverage-1_0_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0-15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt10Fallback .
+
+xslt10:Coverage-2_0_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt20Language .
+
+xslt10:Coverage-2_0_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt20Transformation .
+
+xslt10:Coverage-2_0_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt20Stylesheet .
+
+xslt10:Coverage-2_0_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt30:StandardStylesheetModule .
+
+xslt10:Coverage-2_0_3_10_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-3.10.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt30:Import .
+
+xslt10:Coverage-2_0_5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt20AttributeValueTemplate .
+
+xslt10:Coverage-2_0_9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-9.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt20Variable .
+
+xslt10:Coverage-2_0_18_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0-18.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xslt10:Xslt20Fallback .
+
+xslt10:Coverage-3_0_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.0-3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XSLT 3.0 section 3.5 defines a package, and the owner class is https://hiltonroscoe.com/ns/gufo/xslt30#Package. XSLT 1.0 and the XSLT 2.0 Second Edition of 30 March 2021 define no package and no xsl:package element. There is no older delta to align. The expressivity of this mapping stops at the editions it pins, so the class stays with its owner and is not redeclared here." .

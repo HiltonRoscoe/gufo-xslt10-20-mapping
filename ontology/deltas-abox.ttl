@@ -1,0 +1,48 @@
+@prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#deltas-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XSLT 1.0 and 2.0 mapping examples"@en ;
+    rdfs:comment "One example of each local class. None is typed as a 3.0 class."@en .
+
+xslt10:sample10Language a xslt10:Xslt10Language ;
+    rdfs:label "sample XSLT 1.0 language"@en .
+
+xslt10:sample20Language a xslt10:Xslt20Language ;
+    rdfs:label "sample XSLT 2.0 language"@en .
+
+xslt10:sample10Stylesheet a xslt10:Xslt10Stylesheet ;
+    rdfs:label "sample XSLT 1.0 stylesheet"@en .
+
+xslt10:sample20Stylesheet a xslt10:Xslt20Stylesheet ;
+    rdfs:label "sample XSLT 2.0 stylesheet"@en .
+
+xslt10:sample10Transformation a xslt10:Xslt10Transformation ;
+    rdfs:label "sample XSLT 1.0 transformation"@en .
+
+xslt10:sample20Transformation a xslt10:Xslt20Transformation ;
+    rdfs:label "sample XSLT 2.0 transformation"@en .
+
+xslt10:sample10Variable a xslt10:Xslt10Variable ;
+    rdfs:label "sample XSLT 1.0 variable"@en .
+
+xslt10:sample20Variable a xslt10:Xslt20Variable ;
+    rdfs:label "sample XSLT 2.0 variable"@en .
+
+xslt10:sample10Avt a xslt10:Xslt10AttributeValueTemplate ;
+    rdfs:label "sample XSLT 1.0 attribute value template"@en .
+
+xslt10:sample20Avt a xslt10:Xslt20AttributeValueTemplate ;
+    rdfs:label "sample XSLT 2.0 attribute value template"@en .
+
+xslt10:sample10Fallback a xslt10:Xslt10Fallback ;
+    rdfs:label "sample XSLT 1.0 fallback"@en .
+
+xslt10:sample20Fallback a xslt10:Xslt20Fallback ;
+    rdfs:label "sample XSLT 2.0 fallback"@en .
+
+xslt10:sample10Import a xslt10:Xslt10Import ;
+    rdfs:label "sample XSLT 1.0 import"@en .

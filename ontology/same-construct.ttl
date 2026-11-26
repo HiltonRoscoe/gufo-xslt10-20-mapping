@@ -1,0 +1,23 @@
+@prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# No class is declared here. These IRIs are the 3.0 classes whose owner
+# axioms were checked and are not false of the older construct.
+# The package IRI is only a 3.0 construct. This mapping does not re-own it.
+# rdfs:seeAlso keeps the IRI in the coverage graph without a class declaration
+# and without an import of https://hiltonroscoe.com/ns/gufo/xslt30#.
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#same-construct> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XSLT 1.0 and 2.0 same-construct notes"@en ;
+    rdfs:comment "3.0 IRIs used where no owner axiom is false, plus the package that has no older delta."@en .
+
+xslt10:sameConstructNote a owl:NamedIndividual ;
+    rdfs:label "same-construct notes"@en ;
+    rdfs:comment "2.0-3.6 uses xslt30:StandardStylesheetModule. No owner axiom is false: the definition is an xsl:stylesheet or xsl:transform element, section 3 represents the module by an XDM element node, and the owner states that the name-and-children axioms of that node are not false. 2.0-3.10.3 uses xslt30:Import. No owner axiom is false: the importing module takes precedence, and the element belongs to an XDM module. 3.0-3.5 names xslt30:Package. That class is only a 3.0 construct. XSLT 1.0 and the Second Edition of 30 March 2021 define no package. There is no older delta. This mapping does not re-own it."@en ;
+    rdfs:seeAlso xslt30:StandardStylesheetModule ,
+        xslt30:Import ,
+        xslt30:Package .
