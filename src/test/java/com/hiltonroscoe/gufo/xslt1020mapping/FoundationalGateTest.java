@@ -6,11 +6,13 @@ import com.hiltonroscoe.gufo.harness.gate.CqCatalog;
 import com.hiltonroscoe.gufo.harness.gate.CqSpec;
 import com.hiltonroscoe.gufo.harness.gate.Gate;
 import com.hiltonroscoe.gufo.harness.gate.PublicationTransform;
+import com.hiltonroscoe.gufo.harness.gate.ReferenceAudit;
 import com.hiltonroscoe.gufo.harness.gate.SupportOntology;
 import com.hiltonroscoe.gufo.harness.html.ProvisionExtractor;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.ResIterator;
+import org.apache.jena.rdf.model.Statement;
 import org.apache.jena.vocabulary.OWL;
 import org.apache.jena.vocabulary.RDF;
 import org.junit.jupiter.api.Test;
@@ -36,6 +38,17 @@ class FoundationalGateTest {
 
     private static final String NS = "https://hiltonroscoe.com/ns/gufo/xslt10#";
     private static final String MARKUP = "https://hiltonroscoe.com/ns/gufo/markup#";
+    private static final String MODELED =
+            "XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017";
+    private static final List<String> FORBIDDEN = List.of(
+            "https://hiltonroscoe.com/ns/gufo/xslt30#",
+            "https://hiltonroscoe.com/ns/gufo/citation#",
+            "https://hiltonroscoe.com/ns/gufo/coverage#",
+            "https://hiltonroscoe.com/ns/gufo/xdm#",
+            "https://hiltonroscoe.com/ns/gufo/xpath31#",
+            "https://hiltonroscoe.com/ns/gufo/xpath10#",
+            "https://hiltonroscoe.com/ns/gufo/xml#",
+            "https://hiltonroscoe.com/ns/gufo/xmlns#");
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     private static final Pattern LEAF = Pattern.compile("isLeaf(?:\\s*>)?\\s+true");
     private static final ProvisionExtractor.Conformance CONFORMANCE =
@@ -45,21 +58,38 @@ class FoundationalGateTest {
 
     @Test
     void spinePassesTheGlobalGate() throws Exception {
-        var files = List.of(
+        var spine = List.of(
                 ROOT.resolve("ontology/foundational.ttl"),
                 ROOT.resolve("ontology/foundational-abox.ttl"));
-        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
-        assertEquals(0, domainClassCount(files));
+        var reasoned = List.of(
+                ROOT.resolve("ontology/foundational.ttl"),
+                ROOT.resolve("ontology/foundational-abox.ttl"),
+                ROOT.resolve("ontology/deltas.ttl"),
+                ROOT.resolve("ontology/deltas-abox.ttl"),
+                ROOT.resolve("ontology/alignment.ttl"),
+                ROOT.resolve("ontology/same-construct.ttl"));
+        var recorded = new java.util.ArrayList<>(reasoned);
+        recorded.add(ROOT.resolve("ontology/citations.ttl"));
+        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", recorded));
+        assertEquals(0, domainClassCount(spine));
+        assertEquals(11, domainClassCount(List.of(ROOT.resolve("ontology/deltas.ttl"))));
 
-        for (var relative : List.of(
-                "ontology/foundational.ttl",
-                "ontology/foundational-abox.ttl",
-                "ontology/clauses.ttl",
-                "ontology/coverage.ttl",
-                "cq/foundational-cq.ttl")) {
-            var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
-            assertFalse(text.contains("xslt10:Document"), relative);
+        for (Path file : reasoned) {
+            var text = Files.readString(file, StandardCharsets.UTF_8);
+            assertFalse(text.contains("w3id.org"), file.toString());
+            for (String iri : importsOf(file)) {
+                for (String forbidden : FORBIDDEN) {
+                    assertFalse(iri.equals(forbidden) || iri.startsWith(forbidden),
+                            file + " imports " + iri);
+                }
+            }
         }
+        String citations = Files.readString(ROOT.resolve("ontology/citations.ttl"), StandardCharsets.UTF_8);
+        assertTrue(citations.contains(MODELED), citations);
+        assertTrue(citations.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/citation#>"), citations);
+        assertFalse(citations.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xslt30#>"), citations);
+        String alignment = Files.readString(ROOT.resolve("ontology/alignment.ttl"), StandardCharsets.UTF_8);
+        assertFalse(alignment.contains("alignsWith a "), alignment);
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
 
         var editions = editionFiles();
@@ -94,12 +124,27 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/coverage.ttl"),
                 null, null, null,
                 ROOT.resolve("ontology/provisions.tsv"));
-        var gate = new Gate(NS, files, List.of(
+        var support = List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup)),
-                List.of(Bundled.gufoShapes()), cqs, coverage);
+                new SupportOntology(MARKUP, markup));
+        var editionViolations = ReferenceAudit.check(NS, recorded, support);
+        assertTrue(editionViolations.isEmpty(), editionViolations.toString());
+
+        var gate = new Gate(NS, reasoned, support, List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());
+    }
+
+    private static List<String> importsOf(Path file) {
+        Model model = ModelFactory.createDefaultModel();
+        model.read(file.toUri().toString(), "TTL");
+        var imports = new java.util.ArrayList<String>();
+        for (Statement statement : model.listStatements(null, OWL.imports, (org.apache.jena.rdf.model.RDFNode) null).toList()) {
+            if (statement.getObject().isURIResource()) {
+                imports.add(statement.getObject().asResource().getURI());
+            }
+        }
+        return imports;
     }
 
     private static int domainClassCount(List<Path> files) {

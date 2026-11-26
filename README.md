@@ -5,7 +5,12 @@ A gUFO specification ontology. Namespace `https://hiltonroscoe.com/ns/gufo/xslt1
 The gate is `com.hiltonroscoe.gufo:gufo-harness`. This repository does not vendor gUFO or the gUFO shapes. `Bundled.gufoOntology()` and `Bundled.gufoShapes()` supply them. Manifest and registry terms are `https://hiltonroscoe.com/ns/gufo/coverage#`, prefix `cov`, from `com.hiltonroscoe.gufo:gufo-coverage`. Clause and coverage individuals stay in this namespace. The spine declares `cov:clauseNumber` and does not import the vocabulary. Glossary generation, content-model automata, and infoset lowering are not part of the harness. Add them here only when this specification needs them.
 
 
-Name the edition here, and every corrigendum, erratum, and recommendation that is in force. Put the pinned copy in `references/`. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file there and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. Those two files are absent until the first edition is pinned. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
+Pinned editions:
+
+- `references/REC-xslt-19991116.html` — XSL Transformations (XSLT) Version 1.0, W3C Recommendation 16 November 1999
+- `references/REC-xslt20-20210330.html` — XSL Transformations (XSLT) Version 2.0 (Second Edition), W3C Recommendation 30 March 2021 (Amended by W3C)
+
+The XSLT 3.0 modeled edition, read from that spine, is XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017. The strings differ, so the reasoned modules do not import that ontology. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
 
 
 ```powershell
@@ -21,11 +26,16 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 ```
 references/                    pinned edition (PDF files are gitignored)
-ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class yet
-ontology/foundational-abox.ttl Phase 1 examples. Empty until the first class
-ontology/clauses.ttl           leaf manifest, empty until the clause map
-ontology/coverage.ttl          one Coverage- entry per leaf, none yet
-ontology/extracted-manifest.txt  re-extraction of references/, absent until an edition is pinned
+ontology/foundational.ttl      spine. Imports gUFO and markup. No domain class
+ontology/foundational-abox.ttl spine examples, empty
+ontology/deltas.ttl            local classes whose 3.0 axiom is false
+ontology/deltas-abox.ttl       one example of each local class
+ontology/alignment.ttl         markup:alignsWith, not redeclared
+ontology/same-construct.ttl    3.0 IRIs used where no owner axiom is false
+ontology/citations.ttl         edition records, not reasoned
+ontology/clauses.ttl           leaf manifest
+ontology/coverage.ttl          one Coverage- entry per leaf
+ontology/extracted-manifest.txt  re-extraction of the pinned recommendations
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class

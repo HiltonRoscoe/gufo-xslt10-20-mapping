@@ -1,14 +1,19 @@
 @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # The gate executes this file. A negative is cq:form inconsistency or disjoint.
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/xslt10#foundational-cq> a owl:Ontology ;
-    dc:title "gUFO-XSLT 1.0 and 2.0 mapping Phase 1 competency questions"@en ;
-    rdfs:comment "Phase 1 asks only that the spine imports gUFO and markup. The absence of a domain class is a check of this module, not an open-world question. A later negative is an inconsistency probe or an asserted owl:disjointWith."@en .
+    dc:title "XSLT 1.0 and 2.0 mapping competency questions"@en ;
+    rdfs:comment "Imports, alignment, the same-construct IRIs, disjoint stylesheet and transformation, and probes that restate the false owner axioms."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xslt10#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -28,4 +33,313 @@
     cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
         ASK { <https://hiltonroscoe.com/ns/gufo/xslt10#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-aligns> a cq:Question ;
+    cq:id "aligns-with-eleven" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 11 ;
+    rdfs:comment "One alignsWith triple for each local class. Each comment in alignment.ttl names the false axiom." ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?s ?o WHERE { ?s markup:alignsWith ?o }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-language-formal> a cq:Question ;
+    cq:id "xslt10-language-is-formal" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { xslt10:Xslt10Language rdfs:subClassOf markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-transformation-event> a cq:Question ;
+    cq:id "xslt10-transformation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xslt10:sample10Transformation a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-same> a cq:Question ;
+    cq:id "same-construct-iris" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    rdfs:comment "StandardStylesheetModule, Import, Variable, and Fallback have no false owner axiom. Package is the 3.0-only construct." ;
+    cq:sparql """
+        PREFIX xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?o WHERE { xslt10:sameConstructNote rdfs:seeAlso ?o }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-disjoint-10> a cq:Question ;
+    cq:id "stylesheet-10-disjoint-transformation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt10:Xslt10Stylesheet ;
+    cq:right xslt10:Xslt10Transformation ;
+    rdfs:comment "The stylesheet text is not the transformation event." .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-disjoint-20> a cq:Question ;
+    cq:id "stylesheet-20-disjoint-transformation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt10:Xslt20Stylesheet ;
+    cq:right xslt10:Xslt20Transformation .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-language-10> a cq:Question ;
+    cq:id "xslt10-language-not-2017-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:Xslt30Language is the language of 8 June 2017, and the owner states that this class is not the 1999 language." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-language-10> a owl:Ontology .
+        xslt30:Xslt30Language a owl:Class .
+        xslt10:Xslt10Language rdfs:subClassOf xslt30:Xslt30Language .
+        xslt10:Xslt10Language owl:disjointWith xslt30:Xslt30Language .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-language-20> a cq:Question ;
+    cq:id "xslt20-language-not-2017-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: the same definition is false of the 2.0 language. The owner states that the class is not the 2007 language." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-language-20> a owl:Ontology .
+        xslt30:Xslt30Language a owl:Class .
+        xslt10:Xslt20Language rdfs:subClassOf xslt30:Xslt30Language .
+        xslt10:Xslt20Language owl:disjointWith xslt30:Xslt30Language .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-package-10> a cq:Question ;
+    cq:id "stylesheet-10-not-package" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:hasTopLevelPackage ranges over xslt30:Package, and xslt30:Stylesheet is that package assembly." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-package-10> a owl:Ontology .
+        xslt30:hasTopLevelPackage a owl:ObjectProperty .
+        xslt30:Package a owl:Class .
+        xslt10:Xslt10Stylesheet rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasTopLevelPackage ;
+            owl:someValuesFrom xslt30:Package
+        ] .
+        xslt10:Xslt10Stylesheet rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasTopLevelPackage ;
+            owl:maxCardinality "0"^^xsd:nonNegativeInteger
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-package-20> a cq:Question ;
+    cq:id "stylesheet-20-not-package" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: section 3 defines modules, and xslt30:hasTopLevelPackage ranges over xslt30:Package." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-package-20> a owl:Ontology .
+        xslt30:hasTopLevelPackage a owl:ObjectProperty .
+        xslt30:Package a owl:Class .
+        xslt10:Xslt20Stylesheet rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasTopLevelPackage ;
+            owl:someValuesFrom xslt30:Package
+        ] .
+        xslt10:Xslt20Stylesheet rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasTopLevelPackage ;
+            owl:maxCardinality "0"^^xsd:nonNegativeInteger
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-source> a cq:Question ;
+    cq:id "transformation-10-source-not-xdm-document" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:hasPrincipalSource ranges over xdm:DocumentNode. The 1.0 source tree is not that node." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-source> a owl:Ontology .
+        xslt30:hasPrincipalSource a owl:ObjectProperty , owl:FunctionalProperty .
+        xdm:DocumentNode a owl:Class .
+        xslt10:SourceTree a owl:Class .
+        xslt10:SourceTree owl:disjointWith xdm:DocumentNode .
+        xslt10:Xslt10Transformation rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasPrincipalSource ;
+            owl:someValuesFrom xslt10:SourceTree
+        ] .
+        xslt10:Xslt10Transformation rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasPrincipalSource ;
+            owl:someValuesFrom xdm:DocumentNode
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-stylesheet-range> a cq:Question ;
+    cq:id "transformation-20-stylesheet-not-package" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:hasStylesheet ranges over xslt30:Stylesheet, the package assembly." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-stylesheet-range> a owl:Ontology .
+        xslt30:hasStylesheet a owl:ObjectProperty , owl:FunctionalProperty .
+        xslt30:Stylesheet a owl:Class .
+        xslt10:Xslt20Stylesheet owl:disjointWith xslt30:Stylesheet .
+        xslt10:Xslt20Transformation rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasStylesheet ;
+            owl:someValuesFrom xslt30:Stylesheet
+        ] .
+        xslt10:Xslt20Transformation rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:hasStylesheet ;
+            owl:someValuesFrom xslt10:Xslt20Stylesheet
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-variable> a cq:Question ;
+    cq:id "variable-10-not-xdm-sequence" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:bindsSequence ranges over xdm:Sequence. A result tree fragment is not that sequence." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-variable> a owl:Ontology .
+        xslt30:bindsSequence a owl:ObjectProperty , owl:FunctionalProperty .
+        xdm:Sequence a owl:Class .
+        xslt10:ResultTreeFragment a owl:Class .
+        xslt10:ResultTreeFragment owl:disjointWith xdm:Sequence .
+        xslt10:Xslt10Variable rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:bindsSequence ;
+            owl:someValuesFrom xslt10:ResultTreeFragment
+        ] .
+        xslt10:Xslt10Variable rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:bindsSequence ;
+            owl:someValuesFrom xdm:Sequence
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-avt-10> a cq:Question ;
+    cq:id "avt-10-not-xpath31" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: the owner states that the variable part of xslt30:ValueTemplate is xpath31:Expression." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-avt-10> a owl:Ontology .
+        xslt30:AttributeValueTemplate a owl:Class .
+        xslt10:Xslt10AttributeValueTemplate rdfs:subClassOf xslt30:AttributeValueTemplate .
+        xslt10:Xslt10AttributeValueTemplate owl:disjointWith xslt30:AttributeValueTemplate .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-avt-20> a cq:Question ;
+    cq:id "avt-20-not-xpath31" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: the same statement is false of an XPath 2.0 expression." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-avt-20> a owl:Ontology .
+        xslt30:AttributeValueTemplate a owl:Class .
+        xslt10:Xslt20AttributeValueTemplate rdfs:subClassOf xslt30:AttributeValueTemplate .
+        xslt10:Xslt20AttributeValueTemplate owl:disjointWith xslt30:AttributeValueTemplate .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-fallback> a cq:Question ;
+    cq:id "fallback-10-not-xdm-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:Instruction is a subclass of xdm:ElementNode." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-fallback> a owl:Ontology .
+        xdm:ElementNode a owl:Class .
+        xslt30:Instruction a owl:Class ;
+            rdfs:subClassOf xdm:ElementNode .
+        xslt10:Xslt10Fallback rdfs:subClassOf xslt30:Instruction .
+        xslt10:Xslt10Fallback owl:disjointWith xdm:ElementNode .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-import> a cq:Question ;
+    cq:id "import-10-not-xdm-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:Declaration is a subclass of xdm:ElementNode." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-import> a owl:Ontology .
+        xdm:ElementNode a owl:Class .
+        xslt30:Declaration a owl:Class ;
+            rdfs:subClassOf xdm:ElementNode .
+        xslt10:Xslt10Import rdfs:subClassOf xslt30:Declaration .
+        xslt10:Xslt10Import owl:disjointWith xdm:ElementNode .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-stylesheet-event> a cq:Question ;
+    cq:id "stylesheet-individual-not-event" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "The asserted disjoint makes one individual of both classes inconsistent." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-event> a owl:Ontology .
+        xslt10:sample10Stylesheet a xslt10:Xslt10Transformation .
         """ .

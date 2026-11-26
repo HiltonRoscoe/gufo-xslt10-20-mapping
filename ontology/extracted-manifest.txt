@@ -1,0 +1,313 @@
+FILE references/REC-xslt-19991116.html
+SECTIONS
+xsl-transformations-xslt-version-1-0		XSL Transformations (XSLT)  Version 1.0
+w3c-recommendation-16-november-1999	xsl-transformations-xslt-version-1-0	W3C Recommendation 16 November 1999
+abstract	xsl-transformations-xslt-version-1-0	 Abstract 
+status-of-this-document	xsl-transformations-xslt-version-1-0	 Status of this document 
+table-of-contents	xsl-transformations-xslt-version-1-0	 Table of contents 
+appendices	table-of-contents	Appendices
+1-introduction	xsl-transformations-xslt-version-1-0	  1 Introduction
+2-stylesheet-structure	xsl-transformations-xslt-version-1-0	  2 Stylesheet Structure
+2-1-xslt-namespace	2-stylesheet-structure	  2.1 XSLT Namespace
+2-2-stylesheet-element	2-stylesheet-structure	  2.2 Stylesheet Element
+2-3-literal-result-element-as-stylesheet	2-stylesheet-structure	  2.3 Literal Result Element as Stylesheet
+2-4-qualified-names	2-stylesheet-structure	  2.4 Qualified Names
+2-5-forwards-compatible-processing	2-stylesheet-structure	  2.5 Forwards-Compatible Processing
+2-6-combining-stylesheets	2-stylesheet-structure	  2.6 Combining Stylesheets
+2-6-1-stylesheet-inclusion	2-6-combining-stylesheets	  2.6.1 Stylesheet Inclusion
+2-6-2-stylesheet-import	2-6-combining-stylesheets	  2.6.2 Stylesheet Import
+2-7-embedding-stylesheets	2-stylesheet-structure	  2.7 Embedding Stylesheets
+foo	xsl-transformations-xslt-version-1-0	  3 Data Model
+3-1-root-node-children	foo	  3.1 Root Node Children
+3-2-base-uri	foo	  3.2 Base URI
+3-3-unparsed-entities	foo	  3.3 Unparsed Entities
+3-4-whitespace-stripping	foo	  3.4 Whitespace Stripping
+4-expressions	xsl-transformations-xslt-version-1-0	  4 Expressions
+5-template-rules	xsl-transformations-xslt-version-1-0	  5 Template Rules
+5-1-processing-model	5-template-rules	  5.1 Processing Model
+5-2-patterns	5-template-rules	  5.2 Patterns
+patterns	5-2-patterns	Patterns
+5-3-defining-template-rules	5-template-rules	  5.3 Defining Template Rules
+5-4-applying-template-rules	5-template-rules	  5.4 Applying Template Rules
+5-5-conflict-resolution-for-template-rules	5-template-rules	  5.5 Conflict Resolution for Template Rules
+5-6-overriding-template-rules	5-template-rules	  5.6 Overriding Template Rules
+5-7-modes	5-template-rules	  5.7 Modes
+5-8-built-in-template-rules	5-template-rules	  5.8 Built-in Template Rules
+6-named-templates	xsl-transformations-xslt-version-1-0	  6 Named Templates
+7-creating-the-result-tree	xsl-transformations-xslt-version-1-0	  7 Creating the Result Tree
+7-1-creating-elements-and-attributes	7-creating-the-result-tree	  7.1 Creating Elements and Attributes
+7-1-1-literal-result-elements	7-1-creating-elements-and-attributes	  7.1.1 Literal Result Elements
+7-1-2-creating-elements-with-xsl-element	7-1-creating-elements-and-attributes	  7.1.2 Creating Elements with  xsl:element 
+7-1-3-creating-attributes-with-xsl-attribute	7-1-creating-elements-and-attributes	  7.1.3 Creating Attributes with  xsl:attribute 
+7-1-4-named-attribute-sets	7-1-creating-elements-and-attributes	  7.1.4 Named Attribute Sets
+7-2-creating-text	7-creating-the-result-tree	  7.2 Creating Text
+7-3-creating-processing-instructions	7-creating-the-result-tree	  7.3 Creating Processing Instructions
+7-4-creating-comments	7-creating-the-result-tree	  7.4 Creating Comments
+7-5-copying	7-creating-the-result-tree	  7.5 Copying
+7-6-computing-generated-text	7-creating-the-result-tree	  7.6 Computing Generated Text
+7-6-1-generating-text-with-xsl-value-of	7-6-computing-generated-text	  7.6.1 Generating Text with  xsl:value-of 
+7-6-2-attribute-value-templates	7-6-computing-generated-text	  7.6.2 Attribute Value Templates
+7-7-numbering	7-creating-the-result-tree	  7.7 Numbering
+7-7-1-number-to-string-conversion-attributes	7-7-numbering	  7.7.1 Number to String Conversion Attributes
+8-repetition	xsl-transformations-xslt-version-1-0	  8 Repetition
+9-conditional-processing	xsl-transformations-xslt-version-1-0	  9 Conditional Processing
+9-1-conditional-processing-with-xsl-if	9-conditional-processing	  9.1 Conditional Processing with  xsl:if 
+9-2-conditional-processing-with-xsl-choose	9-conditional-processing	  9.2 Conditional Processing with  xsl:choose 
+10-sorting	xsl-transformations-xslt-version-1-0	  10 Sorting
+11-variables-and-parameters	xsl-transformations-xslt-version-1-0	  11 Variables and Parameters
+11-1-result-tree-fragments	11-variables-and-parameters	  11.1 Result Tree Fragments
+11-2-values-of-variables-and-parameters	11-variables-and-parameters	  11.2 Values of Variables and Parameters
+11-3-using-values-of-variables-and-parameters-with-xsl-copy-of	11-variables-and-parameters	  11.3 Using Values of Variables and Parameters with  xsl:copy-of 
+11-4-top-level-variables-and-parameters	11-variables-and-parameters	  11.4 Top-level Variables and Parameters
+11-5-variables-and-parameters-within-templates	11-variables-and-parameters	  11.5 Variables and Parameters within Templates
+11-6-passing-parameters-to-templates	11-variables-and-parameters	  11.6 Passing Parameters to Templates
+12-additional-functions	xsl-transformations-xslt-version-1-0	  12 Additional Functions
+12-1-multiple-source-documents	12-additional-functions	  12.1 Multiple Source Documents
+12-2-keys	12-additional-functions	  12.2 Keys
+12-3-number-formatting	12-additional-functions	  12.3 Number Formatting
+12-4-miscellaneous-additional-functions	12-additional-functions	  12.4 Miscellaneous Additional Functions
+13-messages	xsl-transformations-xslt-version-1-0	  13 Messages
+14-extensions	xsl-transformations-xslt-version-1-0	  14 Extensions
+14-1-extension-elements	14-extensions	  14.1 Extension Elements
+14-2-extension-functions	14-extensions	  14.2 Extension Functions
+15-fallback	xsl-transformations-xslt-version-1-0	  15 Fallback
+16-output	xsl-transformations-xslt-version-1-0	  16 Output
+16-1-xml-output-method	16-output	  16.1 XML Output Method
+16-2-html-output-method	16-output	  16.2 HTML Output Method
+16-3-text-output-method	16-output	  16.3 Text Output Method
+16-4-disabling-output-escaping	16-output	  16.4 Disabling Output Escaping
+17-conformance	xsl-transformations-xslt-version-1-0	  17 Conformance
+18-notation	xsl-transformations-xslt-version-1-0	  18 Notation
+a-references	xsl-transformations-xslt-version-1-0	  A References
+a-1-normative-references	a-references	  A.1 Normative References
+a-2-other-references	a-references	  A.2 Other References
+b-element-syntax-summary	xsl-transformations-xslt-version-1-0	  B Element Syntax Summary
+c-dtd-fragment-for-xslt-stylesheets-non-normative	xsl-transformations-xslt-version-1-0	  C DTD Fragment for XSLT Stylesheets (Non-Normative)
+d-examples-non-normative	xsl-transformations-xslt-version-1-0	  D Examples (Non-Normative)
+d-1-document-example	d-examples-non-normative	  D.1 Document Example
+d-2-data-example	d-examples-non-normative	  D.2 Data Example
+West	xsl-transformations-xslt-version-1-0	  E Acknowledgements (Non-Normative)
+f-changes-from-proposed-recommendation-non-normative	xsl-transformations-xslt-version-1-0	  F Changes from Proposed Recommendation (Non-Normative)
+g-features-under-consideration-for-future-versions-of-xslt-non-normative	xsl-transformations-xslt-version-1-0	  G Features under Consideration for Future Versions of XSLT (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+c-dtd-fragment-for-xslt-stylesheets-non-normative	REQUIRED	--> <!ENTITY % non-xsl-top-level ""> <!ENTITY % top-level " (xsl:import*, (xsl:include | xsl:strip-space | xsl:preserve-space | xsl:output | xsl:key | xsl:decimal-format | xsl:attribute-set | xsl:variable | xsl:param | xsl:template | xsl:namespace-alias %non-xsl-top-level;)*) "> <!ENTITY % top-level-atts ' extension-element-prefixes CDATA #IMPLIED exclude-result-prefixes CDATA #IMPLIED id ID #IMPLIED version NMTOKEN #REQUIRED xmlns:xsl CDATA #FIXED "http://www.w3.org/1999/XSL/Transform" %space-att; '> <!-- This entity is defined for use in the ATTLIST declaration for result elements.
+c-dtd-fragment-for-xslt-stylesheets-non-normative	REQUIRED	--> <!ENTITY % result-element-atts ' xsl:extension-element-prefixes CDATA #IMPLIED xsl:exclude-result-prefixes CDATA #IMPLIED xsl:use-attribute-sets %qnames; #IMPLIED xsl:version NMTOKEN #IMPLIED '> <!ELEMENT xsl:stylesheet %top-level;> <!ATTLIST xsl:stylesheet %top-level-atts;> <!ELEMENT xsl:transform %top-level;> <!ATTLIST xsl:transform %top-level-atts;> <!ELEMENT xsl:import EMPTY> <!ATTLIST xsl:import href %URI; #REQUIRED> <!ELEMENT xsl:include EMPTY> <!ATTLIST xsl:include href %URI; #REQUIRED> <!ELEMENT xsl:strip-space EMPTY> <!ATTLIST xsl:strip-space elements CDATA #REQUIRED> <!ELEMENT xsl:preserve-space EMPTY> <!ATTLIST xsl:preserve-space elements CDATA #REQUIRED> <!ELEMENT xsl:output EMPTY> <!ATTLIST xsl:output method %qname; #IMPLIED version NMTOKEN #IMPLIED encoding CDATA #IMPLIED omit-xml-declaration (yes|no) #IMPLIED standalone (yes|no) #IMPLIED doctype-public CDATA #IMPLIED doctype-system CDATA #IMPLIED cdata-section-elements %qnames; #IMPLIED indent (yes|no) #IMPLIED media-type CDATA #IMPLIED > <!ELEMENT xsl:key EMPTY> <!ATTLIST xsl:key name %qname; #REQUIRED match %pattern; #REQUIRED use %expr; #REQUIRED > <!ELEMENT xsl:decimal-format EMPTY> <!ATTLIST xsl:decimal-format name %qname; #IMPLIED decimal-separator %char; "." grouping-separator %char; "," infinity CDATA "Infinity" minus-sign %char; "-" NaN CDATA "NaN" percent %char; "%" per-mille %char; "&#x2030;" zero-digit %char; "0" digit %char; "#" pattern-separator %char; ";" > <!ELEMENT xsl:namespace-alias EMPTY> <!ATTLIST xsl:namespace-alias stylesheet-prefix CDATA #REQUIRED result-prefix CDATA #REQUIRED > <!ELEMENT xsl:template (#PCDATA %instructions; %result-elements; | xsl:param)* > <!ATTLIST xsl:template match %pattern; #IMPLIED name %qname; #IMPLIED priority %priority; #IMPLIED mode %qname; #IMPLIED %space-att; > <!ELEMENT xsl:value-of EMPTY> <!ATTLIST xsl:value-of select %expr; #REQUIRED disable-output-escaping (yes|no) "no" > <!ELEMENT xsl:copy-of EMPTY> <!ATTLIST xsl:copy-of select %expr; #REQUIRED> <!ELEMENT xsl:number EMPTY> <!ATTLIST xsl:number level (single|multiple|any) "single" count %pattern; #IMPLIED from %pattern; #IMPLIED value %expr; #IMPLIED format %avt; '1' lang %avt; #IMPLIED letter-value %avt; #IMPLIED grouping-separator %avt; #IMPLIED grouping-size %avt; #IMPLIED > <!ELEMENT xsl:apply-templates (xsl:sort|xsl:with-param)*> <!ATTLIST xsl:apply-templates select %expr; "node()" mode %qname; #IMPLIED > <!ELEMENT xsl:apply-imports EMPTY> <!-- xsl:sort cannot occur after any other elements or any non-whitespace character --> <!ELEMENT xsl:for-each (#PCDATA %instructions; %result-elements; | xsl:sort)* > <!ATTLIST xsl:for-each select %expr; #REQUIRED %space-att; > <!ELEMENT xsl:sort EMPTY> <!ATTLIST xsl:sort select %expr; "." lang %avt; #IMPLIED data-type %avt; "text" order %avt; "ascending" case-order %avt; #IMPLIED > <!ELEMENT xsl:if %template;> <!ATTLIST xsl:if test %expr; #REQUIRED %space-att; > <!ELEMENT xsl:choose (xsl:when+, xsl:otherwise?)> <!ATTLIST xsl:choose %space-att;> <!ELEMENT xsl:when %template;> <!ATTLIST xsl:when test %expr; #REQUIRED %space-att; > <!ELEMENT xsl:otherwise %template;> <!ATTLIST xsl:otherwise %space-att;> <!ELEMENT xsl:attribute-set (xsl:attribute)*> <!ATTLIST xsl:attribute-set name %qname; #REQUIRED use-attribute-sets %qnames; #IMPLIED > <!ELEMENT xsl:call-template (xsl:with-param)*> <!ATTLIST xsl:call-template name %qname; #REQUIRED > <!ELEMENT xsl:with-param %template;> <!ATTLIST xsl:with-param name %qname; #REQUIRED select %expr; #IMPLIED > <!ELEMENT xsl:variable %template;> <!ATTLIST xsl:variable name %qname; #REQUIRED select %expr; #IMPLIED > <!ELEMENT xsl:param %template;> <!ATTLIST xsl:param name %qname; #REQUIRED select %expr; #IMPLIED > <!ELEMENT xsl:text (#PCDATA)> <!ATTLIST xsl:text disable-output-escaping (yes|no) "no" > <!ELEMENT xsl:processing-instruction %char-template;> <!ATTLIST xsl:processing-instruction name %avt; #REQUIRED %space-att; > <!ELEMENT xsl:element %template;> <!ATTLIST xsl:element name %avt; #REQUIRED namespace %avt; #IMPLIED use-attribute-sets %qnames; #IMPLIED %space-att; > <!ELEMENT xsl:attribute %char-template;> <!ATTLIST xsl:attribute name %avt; #REQUIRED namespace %avt; #IMPLIED %space-att; > <!ELEMENT xsl:comment %char-template;> <!ATTLIST xsl:comment %space-att;> <!ELEMENT xsl:copy %template;> <!ATTLIST xsl:copy %space-att; use-attribute-sets %qnames; #IMPLIED > <!ELEMENT xsl:message %template;> <!ATTLIST xsl:message %space-att; terminate (yes|no) "no" > <!ELEMENT xsl:fallback %template;> <!ATTLIST xsl:fallback %space-att;>
+FILE references/REC-xslt20-20210330.html
+SECTIONS
+xsl-transformations-xslt-version-2-0-second-edition		  XSL Transformations (XSLT) Version 2.0 (Second Edition)
+w3c-recommendation-30-march-2021-amended-by-w3c	xsl-transformations-xslt-version-2-0-second-edition	  W3C Recommendation 30 March 2021 (Amended by W3C)
+12984	xsl-transformations-xslt-version-2-0-second-edition	  Abstract
+status-of-this-document	xsl-transformations-xslt-version-2-0-second-edition	  Status of this Document
+toc	xsl-transformations-xslt-version-2-0-second-edition	  Table of Contents
+appendices	toc	Appendices
+1-introduction	xsl-transformations-xslt-version-2-0-second-edition	  1 Introduction
+1-1-what-is-xslt	1-introduction	  1.1 What is XSLT?
+dt-principal-stylesheet-module	1-introduction	  1.2 What's New in XSLT 2.0?
+2-concepts	xsl-transformations-xslt-version-2-0-second-edition	  2 Concepts
+2-1-terminology	2-concepts	  2.1 Terminology
+dt-core-function	2-concepts	  2.2 Notation
+dt-deprecated	2-concepts	  2.3 Initiating a Transformation
+err-XTDE0060	2-concepts	  2.4 Executing a Transformation
+dt-xslt-instruction	2-concepts	  2.5 The Evaluation Context
+2-6-parsing-and-serialization	2-concepts	  2.6 Parsing and Serialization
+dt-serialization	2-concepts	  2.7 Extensibility
+2-8-stylesheets-and-xml-schemas	2-concepts	  2.8 Stylesheets and XML Schemas
+d5e1810	2-concepts	  2.9 Error Handling
+dt-serialization-error	xsl-transformations-xslt-version-2-0-second-edition	  3 Stylesheet Structure
+dt-embedded-stylesheet-module	dt-serialization-error	  3.1 XSLT Namespace
+dt-xslt-namespace	dt-serialization-error	  3.2 Reserved Namespaces
+err-XTSE0080	dt-serialization-error	  3.3 Extension Attributes
+err-XTSE0090	dt-serialization-error	  3.4 XSLT Media Type
+3-5-standard-attributes	dt-serialization-error	  3.5 Standard Attributes
+dt-standard-attributes	dt-serialization-error	  3.6 Stylesheet Element
+dt-declaration	dt-standard-attributes	  3.6.1 The  default-collation  attribute
+err-XTSE0125	dt-standard-attributes	  3.6.2 User-defined Data Elements
+err-XTSE0130	dt-serialization-error	  3.7 Simplified Stylesheet Modules
+err-XTSE0150	dt-serialization-error	  3.8 Backwards-Compatible Processing
+err-XTDE0160	dt-serialization-error	  3.9 Forwards-Compatible Processing
+d5e4214	dt-serialization-error	  3.10 Combining Stylesheet Modules
+3-10-1-locating-stylesheet-modules	d5e4214	  3.10.1 Locating Stylesheet Modules
+err-XTSE0165	d5e4214	  3.10.2 Stylesheet Inclusion
+err-XTSE0180	d5e4214	  3.10.3 Stylesheet Import
+err-XTSE0210	dt-serialization-error	  3.11 Embedded Stylesheet Modules
+foo	dt-serialization-error	  3.12 Conditional Element Inclusion
+d5e5158	dt-serialization-error	  3.13 Built-in Types
+3-14-importing-schema-components	dt-serialization-error	  3.14 Importing Schema Components
+d5e5698	xsl-transformations-xslt-version-2-0-second-edition	  4 Data Model
+dt-whitespace-text-node	d5e5698	  4.1 XML Versions
+4-2-stripping-whitespace-from-the-stylesheet	d5e5698	  4.2 Stripping Whitespace from the Stylesheet
+err-XTSE0260	d5e5698	  4.3 Stripping Type Annotations from a Source Tree
+err-XTSE0265	d5e5698	  4.4 Stripping Whitespace from a Source Tree
+err-XTRE0270	d5e5698	  4.5 Attribute Types and DTD Validation
+4-6-limits	d5e5698	  4.6 Limits
+4-7-disable-output-escaping	d5e5698	  4.7 Disable Output Escaping
+5-features-of-the-xslt-language	xsl-transformations-xslt-version-2-0-second-edition	  5 Features of the XSLT Language
+5-1-qualified-names	5-features-of-the-xslt-language	  5.1 Qualified Names
+err-XTDE0290	5-features-of-the-xslt-language	  5.2 Unprefixed QNames in Expressions and Patterns
+5-3-expressions	5-features-of-the-xslt-language	  5.3 Expressions
+dt-function-conversion-rules	5-features-of-the-xslt-language	  5.4 The Static and Dynamic Context
+5-4-1-initializing-the-static-context	dt-function-conversion-rules	  5.4.1 Initializing the Static Context
+dt-default-collation	dt-function-conversion-rules	  5.4.2 Additional Static Context Components used by XSLT
+5-4-3-initializing-the-dynamic-context	dt-function-conversion-rules	  5.4.3 Initializing the Dynamic Context
+5-4-3-1-maintaining-position-the-focus	5-4-3-initializing-the-dynamic-context	  5.4.3.1 Maintaining Position: the Focus
+dt-singleton-focus	5-4-3-initializing-the-dynamic-context	  5.4.3.2 Other components of the XPath Dynamic Context
+5-4-4-additional-dynamic-context-components-used-by-xslt	dt-function-conversion-rules	  5.4.4 Additional Dynamic Context Components used by XSLT
+5-5-patterns	5-features-of-the-xslt-language	  5.5 Patterns
+dt-pattern	5-5-patterns	  5.5.1 Examples of Patterns
+d5e8098	5-5-patterns	  5.5.2 Syntax of Patterns
+err-XTSE0340	d5e8098	  Patterns
+NT-KeyValue	5-5-patterns	  5.5.3 The Meaning of a Pattern
+d5e8681	5-5-patterns	  5.5.4 Errors in Patterns
+5-6-attribute-value-templates	5-features-of-the-xslt-language	  5.6 Attribute Value Templates
+d5e9009	5-features-of-the-xslt-language	  5.7 Sequence Constructors
+dt-sequence-constructor	d5e9009	  5.7.1 Constructing Complex Content
+d5e9484	d5e9009	  5.7.2 Constructing Simple Content
+d5e9627	d5e9009	  5.7.3 Namespace Fixup
+dt-namespace-fixup	5-features-of-the-xslt-language	  5.8 URI References
+dt-uri-reference	xsl-transformations-xslt-version-2-0-second-edition	  6 Template Rules
+6-1-defining-templates	dt-uri-reference	  6.1 Defining Templates
+err-XTTE0505	dt-uri-reference	  6.2 Defining Template Rules
+d5e10188	dt-uri-reference	  6.3 Applying Template Rules
+d5e10520	dt-uri-reference	  6.4 Conflict Resolution for Template Rules
+err-XTRE0540	dt-uri-reference	  6.5 Modes
+dt-current-mode	dt-uri-reference	  6.6 Built-in Template Rules
+d5e11235	dt-uri-reference	  6.7 Overriding Template Rules
+d5e11525	xsl-transformations-xslt-version-2-0-second-edition	  7 Repetition
+d5e11677	xsl-transformations-xslt-version-2-0-second-edition	  8 Conditional Processing
+8-1-conditional-processing-with-xsl-if	d5e11677	  8.1 Conditional Processing with   xsl:if               
+d5e11764	d5e11677	  8.2 Conditional Processing with   xsl:choose               
+d5e11909	xsl-transformations-xslt-version-2-0-second-edition	  9 Variables and Parameters
+dt-value	d5e11909	  9.1 Variables
+err-XTTE0570	d5e11909	  9.2 Parameters
+err-XTDE0610	d5e11909	  9.3 Values of Variables and Parameters
+d5e12682	d5e11909	  9.4 Creating implicit document nodes
+d5e12790	d5e11909	  9.5 Global Variables and Parameters
+d5e12923	d5e11909	  9.6 Local Variables and Parameters
+dt-function-parameter	d5e11909	  9.7 Scope of Variables
+d5e13126	d5e11909	  9.8 Circular Definitions
+err-XTDE0640	xsl-transformations-xslt-version-2-0-second-edition	  10 Callable Components
+10-1-named-templates	err-XTDE0640	  10.1 Named Templates
+err-XTSE0660	10-1-named-templates	  10.1.1 Passing Parameters to Templates
+d5e13796	10-1-named-templates	  10.1.2 Tunnel Parameters
+d5e13963	err-XTDE0640	  10.2 Named Attribute Sets
+d5e14284	err-XTDE0640	  10.3 Stylesheet Functions
+d5e14754	xsl-transformations-xslt-version-2-0-second-edition	  11 Creating Nodes and Sequences
+11-1-literal-result-elements	d5e14754	  11.1 Literal Result Elements
+dt-literal-result-element	11-1-literal-result-elements	  11.1.1 Setting the Type Annotation for Literal Result Elements
+11-1-2-attribute-nodes-for-literal-result-elements	11-1-literal-result-elements	  11.1.2 Attribute Nodes for Literal Result Elements
+err-XTSE0805	11-1-literal-result-elements	  11.1.3 Namespace Nodes for Literal Result Elements
+d5e15313	11-1-literal-result-elements	  11.1.4 Namespace Aliasing
+d5e15733	d5e14754	  11.2 Creating Element Nodes Using  xsl:element              
+err-XTDE0835	d5e15733	  11.2.1 Setting the Type Annotation for a Constructed Element Node
+11-3-creating-attribute-nodes-using-xsl-attribute	d5e14754	  11.3 Creating Attribute Nodes Using  xsl:attribute              
+d5e16499	11-3-creating-attribute-nodes-using-xsl-attribute	  11.3.1 Setting the Type Annotation for a Constructed Attribute Node
+11-4-creating-text-nodes	d5e14754	  11.4 Creating Text Nodes
+d5e16599	11-4-creating-text-nodes	  11.4.1 Literal Text Nodes
+11-4-2-creating-text-nodes-using-xsl-text	11-4-creating-text-nodes	  11.4.2 Creating Text Nodes Using  xsl:text                 
+element-text	11-4-creating-text-nodes	  11.4.3 Generating Text with   xsl:value-of                  
+d5e16854	d5e14754	  11.5 Creating Document Nodes
+d5e16970	d5e14754	  11.6 Creating Processing Instructions
+err-XTDE0890	d5e14754	  11.7 Creating Namespace Nodes
+d5e17376	d5e14754	  11.8 Creating Comments
+d5e17465	d5e14754	  11.9 Copying Nodes
+11-9-1-shallow-copy	d5e17465	  11.9.1 Shallow Copy
+err-XTTE0950	d5e17465	  11.9.2 Deep Copy
+element-copy-of	d5e14754	  11.10 Constructing Sequences
+d5e18031	xsl-transformations-xslt-version-2-0-second-edition	  12 Numbering
+err-XTSE0975	d5e18031	  12.1 Formatting a Supplied Number
+d5e18290	d5e18031	  12.2 Numbering based on Position in a Document     
+d5e18722	d5e18031	  12.3 Number to String Conversion Attributes
+d5e19133	xsl-transformations-xslt-version-2-0-second-edition	  13 Sorting
+dt-sort-key-component	d5e19133	  13.1 The   xsl:sort   Element
+dt-stable	dt-sort-key-component	  13.1.1 The Sorting Process
+dt-sort-key-value	dt-sort-key-component	  13.1.2 Comparing Sort Key Values
+err-XTDE1030	dt-sort-key-component	  13.1.3 Sorting Using Collations
+err-XTDE1035	d5e19133	  13.2 Creating a Sorted Sequence
+d5e20212	d5e19133	  13.3 Processing a Sequence in Sorted Order
+d5e20233	xsl-transformations-xslt-version-2-0-second-edition	  14 Grouping
+14-1-the-current-group	d5e20233	  14.1 The Current Group
+err-XTSE1060	d5e20233	  14.2 The Current Grouping Key
+err-XTSE1070	d5e20233	  14.3 The  xsl:for-each-group  Element
+d5e21027	d5e20233	  14.4 Examples of Grouping
+d5e21268	d5e20233	  14.5 Non-Transitivity
+15-regular-expressions	xsl-transformations-xslt-version-2-0-second-edition	  15 Regular Expressions
+15-1-the-xsl-analyze-string-instruction	15-regular-expressions	  15.1 The  xsl:analyze-string  instruction
+err-XTDE1150	15-regular-expressions	  15.2 Captured Substrings
+dt-current-captured-substrings	15-regular-expressions	  15.3 Examples of Regular Expression Matching
+d5e21883	xsl-transformations-xslt-version-2-0-second-edition	  16 Additional Functions
+16-1-multiple-source-documents	d5e21883	  16.1 Multiple Source Documents
+err-XTRE1160	d5e21883	  16.2 Reading Text Files
+function-unparsed-text-available	d5e21883	  16.3 Keys
+16-3-1-the-xsl-key-declaration	function-unparsed-text-available	  16.3.1 The   xsl:key   Declaration
+err-XTSE1220	function-unparsed-text-available	  16.3.2 The   key   Function
+d5e22950	d5e21883	  16.4 Number Formatting
+err-XTDE1280	d5e22950	  16.4.1 Defining a Decimal Format
+err-XTSE1300	d5e22950	  16.4.2 Processing the Picture String
+err-XTDE1310	d5e22950	  16.4.3 Analysing the Picture String
+16-4-4-formatting-the-number	d5e22950	  16.4.4 Formatting the Number
+16-5-formatting-dates-and-times	d5e21883	  16.5 Formatting Dates and Times
+dt-date-formatting-function	16-5-formatting-dates-and-times	  16.5.1 The Picture String
+err-XTDE1350	16-5-formatting-dates-and-times	  16.5.2 The Language, Calendar, and Country Arguments
+16-5-3-examples-of-date-and-time-formatting	16-5-formatting-dates-and-times	  16.5.3 Examples of Date and Time Formatting
+d5e25239	d5e21883	  16.6 Miscellaneous Additional Functions
+16-6-1-current	d5e25239	  16.6.1 current
+err-XTDE1360	d5e25239	  16.6.2 unparsed-entity-uri
+err-XTDE1370	d5e25239	  16.6.3 unparsed-entity-public-id
+err-XTDE1380	d5e25239	  16.6.4 generate-id
+function-generate-id	d5e25239	  16.6.5 system-property
+err-XTDE1390	xsl-transformations-xslt-version-2-0-second-edition	  17 Messages
+d5e25888	xsl-transformations-xslt-version-2-0-second-edition	  18 Extensibility and Fallback
+dt-extension-function	d5e25888	  18.1 Extension Functions
+18-1-1-testing-availability-of-functions	dt-extension-function	  18.1.1 Testing Availability of Functions
+d5e26172	dt-extension-function	  18.1.2 Calling Extension Functions
+err-XTDE1425	dt-extension-function	  18.1.3 External Objects
+18-1-4-testing-availability-of-types	dt-extension-function	  18.1.4 Testing Availability of Types
+err-XTDE1428	d5e25888	  18.2 Extension Instructions
+dt-extension-namespace	err-XTDE1428	  18.2.1 Designating an Extension Namespace
+err-XTSE1430	err-XTDE1428	  18.2.2 Testing Availability of Instructions
+err-XTDE1440	err-XTDE1428	  18.2.3 Fallback
+err-XTDE1450	xsl-transformations-xslt-version-2-0-second-edition	  19 Final Result Trees
+19-1-creating-final-result-trees	err-XTDE1450	  19.1 Creating Final Result Trees
+err-XTRE1500	err-XTDE1450	  19.2 Validation
+err-XTSE1505	err-XTRE1500	  19.2.1 Validating Constructed Elements and Attributes
+19-2-1-1-validation-using-the-xsl-validation-attribute	err-XTSE1505	  19.2.1.1 Validation using the  [xsl:]validation  Attribute
+err-XTTE1515	err-XTSE1505	  19.2.1.2 Validation using the  [xsl:]type  Attribute
+err-XTTE1540	err-XTSE1505	  19.2.1.3 The Validation Process
+err-XTTE1545	err-XTRE1500	  19.2.2 Validating Document Nodes
+err-XTTE1555	xsl-transformations-xslt-version-2-0-second-edition	  20 Serialization
+err-XTSE1570	err-XTTE1555	  20.1 Character Maps
+d5e29456	err-XTTE1555	  20.2 Disabling Output Escaping
+err-XTRE1630	xsl-transformations-xslt-version-2-0-second-edition	  21 Conformance
+21-1-basic-xslt-processor	err-XTRE1630	  21.1 Basic XSLT Processor
+err-XTDE1665	err-XTRE1630	  21.2 Schema-Aware XSLT Processor
+dt-schema-aware-xslt-processor	err-XTRE1630	  21.3 Serialization Feature
+dt-serialization-feature	err-XTRE1630	  21.4 Backwards Compatibility Feature
+dt-backwards-compatibility-feature	xsl-transformations-xslt-version-2-0-second-edition	  A References
+a-1-normative-references	dt-backwards-compatibility-feature	  A.1 Normative References
+xpath20	dt-backwards-compatibility-feature	  A.2 Other References
+xslt20req	xsl-transformations-xslt-version-2-0-second-edition	  B The XSLT Media Type
+b-1-registration-of-mime-media-type-application-xslt-xml	xslt20req	  B.1 Registration of MIME Media Type application/xslt+xml
+b-2-fragment-identifiers	xslt20req	  B.2 Fragment Identifiers
+c-glossary-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  C Glossary (Non-Normative)
+d-element-syntax-summary-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  D Element Syntax Summary (Non-Normative)
+e-summary-of-error-conditions-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  E Summary of Error Conditions (Non-Normative)
+f-checklist-of-implementation-defined-features-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  F Checklist of Implementation-Defined Features (Non-Normative)
+g-schema-for-xslt-stylesheets-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  G Schema for XSLT Stylesheets (Non-Normative)
+h-acknowledgements-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  H Acknowledgements (Non-Normative)
+i-checklist-of-requirements-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  I Checklist of Requirements (Non-Normative)
+j-changes-from-xslt-1-0-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  J Changes from XSLT 1.0 (Non-Normative)
+j-1-incompatible-changes	j-changes-from-xslt-1-0-non-normative	  J.1 Incompatible Changes
+j-1-1-tree-construction-whitespace-stripping	j-1-incompatible-changes	  J.1.1 Tree construction: whitespace stripping
+j-1-2-changes-in-serialization-behavior	j-1-incompatible-changes	  J.1.2 Changes in Serialization Behavior
+j-1-3-backwards-compatibility-behavior	j-1-incompatible-changes	  J.1.3 Backwards Compatibility Behavior
+j-1-4-incompatibility-in-the-absence-of-a-schema	j-1-incompatible-changes	  J.1.4 Incompatibility in the Absence of a Schema
+d5e31484	j-1-incompatible-changes	  J.1.5 Compatibility in the Presence of a Schema
+j-1-6-xpath-2-0-backwards-compatibility	j-1-incompatible-changes	  J.1.6 XPath 2.0 Backwards Compatibility
+j-2-new-functionality	j-changes-from-xslt-1-0-non-normative	  J.2 New Functionality
+j-2-1-pervasive-changes	j-2-new-functionality	  J.2.1 Pervasive changes
+j-2-2-major-features	j-2-new-functionality	  J.2.2 Major Features
+j-2-3-minor-changes	j-2-new-functionality	  J.2.3 Minor Changes
+k-changes-since-the-first-edition-non-normative	xsl-transformations-xslt-version-2-0-second-edition	  K Changes since the First Edition (Non-Normative)
+PRODUCTIONS
+PROVISIONS

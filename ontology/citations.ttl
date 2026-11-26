@@ -1,0 +1,80 @@
+@prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The reasoned spine does not. Where cit:citedEdition differs from
+# cit:modeledEdition, no reasoned file imports that ontology.
+# This module is not passed to the reasoner.
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XSLT 1.0 and 2.0 citation records"@en ;
+    rdfs:comment "Edition strings for the two pins and the documents they incorporate. The modeled edition of XSLT 3.0 is read from that spine."@en .
+
+xslt10:xslt10Recommendation a markup:ReferencedPublication ;
+    rdfs:label "XSL Transformations (XSLT) Version 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 1.0, W3C Recommendation 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> ;
+    rdfs:comment "The cited edition is the bibliographic entry of the pinned file. It is not the modeled edition of the XSLT 3.0 ontology. Not an import. Not a subclass. The false axioms are: xslt30:Xslt30Language is the language of 8 June 2017 and is not the 1999 language; xslt30:Stylesheet is a package assembly and xslt30:hasTopLevelPackage ranges over xslt30:Package; xslt30:hasStylesheet ranges over that stylesheet; xslt30:hasPrincipalSource ranges over xdm:DocumentNode; xslt30:bindsSequence ranges over xdm:Sequence; the variable part of xslt30:ValueTemplate is xpath31:Expression; xslt30:Instruction and xslt30:Declaration are subclasses of xdm:ElementNode."@en .
+
+xslt10:xslt20Recommendation a markup:ReferencedPublication ;
+    rdfs:label "XSL Transformations (XSLT) Version 2.0 (Second Edition), 30 March 2021"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 2.0 (Second Edition), W3C Recommendation 30 March 2021 (Amended by W3C)" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> ;
+    rdfs:comment "The cited edition is the bibliographic entry of the pinned Second Edition, including the amended-by-W3C status line. It is not the modeled edition of the XSLT 3.0 ontology. Not an import. Not a subclass. The false axioms are: xslt30:Xslt30Language is the language of 8 June 2017 and the owner states that the class is not the 2007 language; xslt30:Stylesheet is a package assembly and xslt30:hasTopLevelPackage ranges over xslt30:Package; xslt30:hasStylesheet ranges over that stylesheet; the variable part of xslt30:ValueTemplate is xpath31:Expression. No owner axiom is false of xslt30:StandardStylesheetModule, xslt30:Import, xslt30:Variable, or xslt30:Fallback for this edition. xslt30:Package is only a 3.0 construct and is not re-owned."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#> cit:modeledEdition "XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017" .
+
+xslt10:xml1998 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0, 10 February 1998"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0, W3C Recommendation 10 February 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The XSLT 1.0 bibliography cites REC-xml-19980210. The strings differ from the Fifth Edition. Not an import. No XML class is declared."@en .
+
+xslt10:xmlFifth a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 (Fifth Edition), 26 November 2008"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The XSLT 2.0 bibliography cites this edition. The pin records the modeled edition with different wording, so the strings are not equal. This mapping declares no XML class and does not import the ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xslt10:namespaces1999 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML, 14 January 1999"@en ;
+    cit:citedEdition "Namespaces in XML, W3C Recommendation 14 January 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The XSLT 1.0 bibliography cites REC-xml-names. The strings differ from the Third Edition. Not an import."@en .
+
+xslt10:namespaces2006 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 (Second Edition), 16 August 2006"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The XSLT 2.0 bibliography cites the Second Edition. The modeled edition is the Third Edition. Not an import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xslt10:xpath10 a markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, W3C Recommendation 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "Section 4 of XSLT 1.0 uses this recommendation. The strings differ from the modeled edition recorded on the XSLT 3.0 pin. Not an import. No expression class is declared. The attribute-value-template axiom is the owner's statement that the variable part is xpath31:Expression."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
+
+xslt10:xpath20 a markup:ReferencedPublication ;
+    rdfs:label "XPath 2.0 (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010" ;
+    rdfs:comment "The XSLT 2.0 bibliography cites this edition. No XPath 2.0 ontology is in the pins, so there is no modeledBy. Not an import. The attribute-value-template class names xpath31:Expression as the false 3.0 axiom."@en .
+
+xslt10:xdm2010 a markup:ReferencedPublication ;
+    rdfs:label "XDM (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "The XSLT 2.0 bibliography cites this edition. The modeled edition is XDM 3.1 of 21 March 2017. The strings differ. Not an import. The 2.0 variable still uses xslt30:Variable because the sequence axiom and the name-and-children axioms are not false."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
