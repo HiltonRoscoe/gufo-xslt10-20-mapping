@@ -72,7 +72,7 @@ class FoundationalGateTest {
         recorded.add(ROOT.resolve("ontology/citations.ttl"));
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", recorded));
         assertEquals(0, domainClassCount(spine));
-        assertEquals(11, domainClassCount(List.of(ROOT.resolve("ontology/deltas.ttl"))));
+        assertEquals(13, domainClassCount(List.of(ROOT.resolve("ontology/deltas.ttl"))));
 
         for (Path file : reasoned) {
             var text = Files.readString(file, StandardCharsets.UTF_8);

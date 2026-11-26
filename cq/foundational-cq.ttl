@@ -36,11 +36,11 @@
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xslt10#cq-aligns> a cq:Question ;
-    cq:id "aligns-with-eleven" ;
+    cq:id "aligns-with-thirteen" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
-    cq:expectedCount 11 ;
-    rdfs:comment "One alignsWith triple for each local class. Each comment in alignment.ttl names the false axiom." ;
+    cq:expectedCount 13 ;
+    rdfs:comment "One alignsWith triple for each local class. The 2.0 variable and the 2.0 fallback name the false sequence axiom in an rdfs:comment on the triple." ;
     cq:sparql """
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         SELECT ?s ?o WHERE { ?s markup:alignsWith ?o }
@@ -73,8 +73,8 @@
     cq:id "same-construct-iris" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
-    cq:expectedCount 5 ;
-    rdfs:comment "StandardStylesheetModule, Import, Variable, and Fallback have no false owner axiom. Package is the 3.0-only construct." ;
+    cq:expectedCount 3 ;
+    rdfs:comment "StandardStylesheetModule and Import have no false owner axiom. Package is the 3.0-only construct." ;
     cq:sparql """
         PREFIX xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#>
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -262,6 +262,37 @@
         ] .
         """ .
 
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-variable-20> a cq:Question ;
+    cq:id "variable-20-not-xdm-sequence" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: xslt30:bindsSequence ranges over xdm:Sequence, and the variable comment says the bound value is an XDM sequence. xdm:Sequence may hold a function item. Section 9 limits the value to nodes and atomic values. That range is false. Subclass of xslt30:Variable is forbidden." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-variable-20> a owl:Ontology .
+        xslt30:Variable a owl:Class .
+        xslt30:bindsSequence a owl:ObjectProperty , owl:FunctionalProperty .
+        xdm:Sequence a owl:Class .
+        xslt10:NodesAndAtomicValueSequence a owl:Class .
+        xslt10:NodesAndAtomicValueSequence owl:disjointWith xdm:Sequence .
+        xslt10:Xslt20Variable rdfs:subClassOf xslt30:Variable .
+        xslt10:Xslt20Variable owl:disjointWith xslt30:Variable .
+        xslt10:Xslt20Variable rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:bindsSequence ;
+            owl:someValuesFrom xslt10:NodesAndAtomicValueSequence
+        ] .
+        xslt10:Xslt20Variable rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xslt30:bindsSequence ;
+            owl:someValuesFrom xdm:Sequence
+        ] .
+        """ .
+
 <https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-avt-10> a cq:Question ;
     cq:id "avt-10-not-xpath31" ;
     cq:polarity "negative" ;
@@ -311,6 +342,22 @@
             rdfs:subClassOf xdm:ElementNode .
         xslt10:Xslt10Fallback rdfs:subClassOf xslt30:Instruction .
         xslt10:Xslt10Fallback owl:disjointWith xdm:ElementNode .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-fallback-20> a cq:Question ;
+    cq:id "fallback-20-not-xslt30-fallback" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "Axiom: the xslt30:Fallback comment says the result is an XDM sequence or an XDM node. That sequence may hold a function item. Section 18.2.3 returns a sequence-constructor result or an empty sequence, and section 9 limits that value to nodes and atomic values. Subclass of xslt30:Fallback is forbidden." ;
+    cq:probe """
+        @prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt10#probe-fallback-20> a owl:Ontology .
+        xslt30:Fallback a owl:Class .
+        xslt10:Xslt20Fallback rdfs:subClassOf xslt30:Fallback .
+        xslt10:Xslt20Fallback owl:disjointWith xslt30:Fallback .
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xslt10#cq-probe-import> a cq:Question ;

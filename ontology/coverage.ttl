@@ -77,12 +77,12 @@ xslt10:Coverage-2_0_5_6 a cov:ClauseCoverage ;
 xslt10:Coverage-2_0_9_1 a cov:ClauseCoverage ;
     cov:clauseNumber "2.0-9.1" ;
     cov:status "encoded" ;
-    cov:addressedBy xslt30:Variable .
+    cov:addressedBy xslt10:Xslt20Variable .
 
 xslt10:Coverage-2_0_18_2_3 a cov:ClauseCoverage ;
     cov:clauseNumber "2.0-18.2.3" ;
     cov:status "encoded" ;
-    cov:addressedBy xslt30:Fallback .
+    cov:addressedBy xslt10:Xslt20Fallback .
 
 xslt10:Coverage-3_0_3_5 a cov:ClauseCoverage ;
     cov:clauseNumber "3.0-3.5" ;

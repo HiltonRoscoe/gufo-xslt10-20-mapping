@@ -17,9 +17,7 @@
 
 xslt10:sameConstructNote a owl:NamedIndividual ;
     rdfs:label "same-construct notes"@en ;
-    rdfs:comment "2.0-3.6 uses xslt30:StandardStylesheetModule. No owner axiom is false: the definition is an xsl:stylesheet or xsl:transform element, section 3 represents the module by an XDM element node, and the owner states that the name-and-children axioms of that node are not false. 2.0-3.10.3 uses xslt30:Import. No owner axiom is false: the importing module takes precedence, and the element belongs to an XDM module. 2.0-9.1 uses xslt30:Variable. No owner axiom is false: the value is one sequence computed from a select expression or a sequence constructor, and the element is an XDM element node. 2.0-18.2.3 uses xslt30:Fallback. No owner axiom is false: the content is a sequence constructor and the result is that sequence or an empty sequence. 3.0-3.5 names xslt30:Package. That class is only a 3.0 construct. XSLT 1.0 and the Second Edition of 30 March 2021 define no package. There is no older delta. This mapping does not re-own it."@en ;
+    rdfs:comment "2.0-3.6 uses xslt30:StandardStylesheetModule. No owner axiom is false: the definition is an xsl:stylesheet or xsl:transform element, section 3 represents the module by an XDM element node, and the owner states that the name-and-children axioms of that node are not false. 2.0-3.10.3 uses xslt30:Import. No owner axiom is false: the importing module takes precedence, and the element belongs to an XDM module. 3.0-3.5 names xslt30:Package. That class is only a 3.0 construct. XSLT 1.0 and the Second Edition of 30 March 2021 define no package. There is no older delta. This mapping does not re-own it."@en ;
     rdfs:seeAlso xslt30:StandardStylesheetModule ,
         xslt30:Import ,
-        xslt30:Variable ,
-        xslt30:Fallback ,
         xslt30:Package .

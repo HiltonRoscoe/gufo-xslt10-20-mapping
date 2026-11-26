@@ -26,7 +26,7 @@ xslt10:xslt20Recommendation a markup:ReferencedPublication ;
     rdfs:label "XSL Transformations (XSLT) Version 2.0 (Second Edition), 30 March 2021"@en ;
     cit:citedEdition "XSL Transformations (XSLT) Version 2.0 (Second Edition), W3C Recommendation 30 March 2021 (Amended by W3C)" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> ;
-    rdfs:comment "The cited edition is the bibliographic entry of the pinned Second Edition, including the amended-by-W3C status line. It is not the modeled edition of the XSLT 3.0 ontology. Not an import. Not a subclass. The false axioms are: xslt30:Xslt30Language is the language of 8 June 2017 and the owner states that the class is not the 2007 language; xslt30:Stylesheet is a package assembly and xslt30:hasTopLevelPackage ranges over xslt30:Package; xslt30:hasStylesheet ranges over that stylesheet; the variable part of xslt30:ValueTemplate is xpath31:Expression. No owner axiom is false of xslt30:StandardStylesheetModule, xslt30:Import, xslt30:Variable, or xslt30:Fallback for this edition. xslt30:Package is only a 3.0 construct and is not re-owned."@en .
+    rdfs:comment "The cited edition is the bibliographic entry of the pinned Second Edition, including the amended-by-W3C status line. It is not the modeled edition of the XSLT 3.0 ontology. Not an import. Not a subclass. The false axioms are: xslt30:Xslt30Language is the language of 8 June 2017 and the owner states that the class is not the 2007 language; xslt30:Stylesheet is a package assembly and xslt30:hasTopLevelPackage ranges over xslt30:Package; xslt30:hasStylesheet ranges over that stylesheet; the variable part of xslt30:ValueTemplate is xpath31:Expression; xslt30:bindsSequence ranges over xdm:Sequence and the variable comment says the bound value is an XDM sequence, while xdm:Sequence may hold a function item; the fallback comment says the result is an XDM sequence or an XDM node, and that sequence may hold a function item. No owner axiom is false of xslt30:StandardStylesheetModule or xslt30:Import for this edition. xslt30:Package is only a 3.0 construct and is not re-owned."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xslt30#> cit:modeledEdition "XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017" .
 
@@ -75,6 +75,6 @@ xslt10:xdm2010 a markup:ReferencedPublication ;
     rdfs:label "XDM (Second Edition), 14 December 2010"@en ;
     cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
-    rdfs:comment "The XSLT 2.0 bibliography cites this edition. The modeled edition is XDM 3.1 of 21 March 2017. The strings differ. Not an import. The 2.0 variable still uses xslt30:Variable because the sequence axiom and the name-and-children axioms are not false."@en .
+    rdfs:comment "The XSLT 2.0 bibliography cites this edition. The modeled edition is XDM 3.1 of 21 March 2017. The strings differ. Not an import. xdm:Sequence may hold a function item. Section 9 limits a variable value to nodes and atomic values, so the 2.0 variable is a local class."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .

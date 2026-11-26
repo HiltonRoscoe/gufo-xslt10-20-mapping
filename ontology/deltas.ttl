@@ -113,6 +113,18 @@ xslt10:Xslt20AttributeValueTemplate a owl:Class , gufo:AbstractIndividualType ;
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The owner states that the expression inside a variable part of xslt30:ValueTemplate is xpath31:Expression. Section 5.6 encloses an XPath expression of this recommendation, which cites XPath 2.0 Second Edition of 14 December 2010. That statement is false of this template. Not a subclass of xslt30:AttributeValueTemplate."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
 
+# 2.0-9.1. bindsSequence ranges over xdm:Sequence. That sequence may hold a
+# function item. Section 9 limits the value to nodes and atomic values.
+# This is not xslt10:Xslt10Variable. Not a subclass of xslt30:Variable,
+# xdm:ElementNode, or xdm:Sequence.
+xslt10:Xslt20Variable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 2.0 variable"@en ;
+    skos:definition "A named binding in the language of 30 March 2021 whose value is a sequence of nodes, atomic values, or both."@en ;
+    cov:clauseNumber "2.0-9.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. xslt30:bindsSequence ranges over xdm:Sequence, and the xslt30:Variable comment says the bound value is an XDM sequence. xdm:Item is a node, a function item, or an atomic value, and xdm:Sequence may hold a function item. Section 9 binds a sequence of nodes and atomic values under the XDM Second Edition of 14 December 2010. That range is false of this binding. Not a subclass of xslt30:Variable, xdm:ElementNode, or xdm:Sequence. xslt10:Xslt10Variable binds a result tree fragment or an XPath 1.0 type and is not this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
 # 1.0-15. Instruction is a subclass of xdm:ElementNode.
 xslt10:Xslt10Fallback a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
@@ -120,6 +132,18 @@ xslt10:Xslt10Fallback a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "An instruction of the language of 16 November 1999 whose template is instantiated when the processor does not implement the surrounding instruction."@en ;
     cov:clauseNumber "1.0-15" ;
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. xslt30:Fallback is a subclass of xslt30:Instruction, and xslt30:Instruction is a subclass of xdm:ElementNode. The owner states that the result of the instruction is an XDM sequence or an XDM node. Section 15 instantiates a template. The element is a node of the data model of section 3, so the element-node subclass is false."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
+
+# 2.0-18.2.3. The owner comment says the result is an XDM sequence or an
+# XDM node. That sequence may hold a function item. This is not
+# xslt10:Xslt10Fallback. Not a subclass of xslt30:Fallback,
+# xslt30:Instruction, or xdm:ElementNode.
+xslt10:Xslt20Fallback a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XSLT 2.0 fallback"@en ;
+    skos:definition "An instruction of the language of 30 March 2021 whose recovery content yields a sequence-constructor result when fallback is performed and an empty sequence when it is not."@en ;
+    cov:clauseNumber "2.0-18.2.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The xslt30:Fallback comment says the result is an XDM sequence or an XDM node. That sequence is xdm:Sequence. xdm:Item is a node, a function item, or an atomic value, and xdm:Sequence may hold a function item. Section 18.2.3 returns the sequence-constructor result or an empty sequence, and section 9 limits that value to nodes and atomic values. That sequence axiom is false of this instruction. Not a subclass of xslt30:Fallback, xslt30:Instruction, or xdm:ElementNode. xslt10:Xslt10Fallback is not this class."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xslt10#deltas> .
 
 # 1.0-2.6.2. Declaration is a subclass of xdm:ElementNode.

@@ -29,6 +29,9 @@ xslt10:sample20Transformation a xslt10:Xslt20Transformation ;
 xslt10:sample10Variable a xslt10:Xslt10Variable ;
     rdfs:label "sample XSLT 1.0 variable"@en .
 
+xslt10:sample20Variable a xslt10:Xslt20Variable ;
+    rdfs:label "sample XSLT 2.0 variable"@en .
+
 xslt10:sample10Avt a xslt10:Xslt10AttributeValueTemplate ;
     rdfs:label "sample XSLT 1.0 attribute value template"@en .
 
@@ -37,6 +40,9 @@ xslt10:sample20Avt a xslt10:Xslt20AttributeValueTemplate ;
 
 xslt10:sample10Fallback a xslt10:Xslt10Fallback ;
     rdfs:label "sample XSLT 1.0 fallback"@en .
+
+xslt10:sample20Fallback a xslt10:Xslt20Fallback ;
+    rdfs:label "sample XSLT 2.0 fallback"@en .
 
 xslt10:sample10Import a xslt10:Xslt10Import ;
     rdfs:label "sample XSLT 1.0 import"@en .
