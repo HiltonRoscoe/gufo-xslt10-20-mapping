@@ -38,11 +38,20 @@ ontology/coverage.ttl          one Coverage- entry per leaf
 ontology/extracted-manifest.txt  re-extraction of the pinned recommendations
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
+eventb/                        Camille text and the Event-B coverage registry
 docs/clause-map.md             clause to phase map, written before any class
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
 ```
+
+## Event-B
+
+Three developments sit under `eventb/`. `version-mode` is clause 1.0-2.2: version 1.0 leaves the mode plain, and any other version leaves it forwards. `stylesheet-assembly` is clause 2.0-2.3: a pending stylesheet is assembled. `invocation` is the same clause and the same transformation event, with a different after-state: a pending invocation starts or fails. The registry is `eventb/coverage.ttl`. It imports only `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`. The reasoned modules do not name that vocabulary.
+
+The other behavioral sentences stay recorded or in the OWL modules. A result tree, an XPath value, a data-model sequence, or a QName is recorded because the ontology that declares that class is not imported. A shape, a classification, a conflict with a disjointness axiom, and an implementation-defined choice stay out of the machines. Clauses addressed only by the XSLT 3.0 ontology are recorded for the same reason: this mapping does not import it, and the pinned editions define no package. `gufo-markup` stays unrefined; this mapping does not add a machine for it.
+
+The Rodin job is not a required check. Camille text is the source. A Rodin save is not committed.
 
 Write the clause map before adding a class. Generation declares no domain class. Do not fill the empty spine with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.
 

@@ -1,0 +1,49 @@
+machine StylesheetMode_version /* Refines StylesheetMode. v10 means the version attribute is 1.0. forwardsCompatible is true exactly when the phase is forwards. */
+
+refines StylesheetMode
+
+sees Xslt10StylesheetMode
+
+variables
+  phase /* Retained from StylesheetMode. */
+  forwardsCompatible /* Machine view of the forwards-compatible mode. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag forwardsCompatible∈BOOL
+  @glue phase=forwards⇔forwardsCompatible=TRUE /* Gluing invariant. The flag is the forwards phase. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unread
+  @init_flag forwardsCompatible ≔ FALSE
+  end
+
+  event set_version_10 /* Version 1.0. Forwards-compatible mode stays off. */
+  refines set_version
+  any s v10
+  where
+  @grd_phase phase=unread
+  @grd_s s∈Stylesheet
+  @grd_v10 v10∈BOOL
+  @grd_is v10=TRUE
+  then
+  @act_phase phase ≔ plain
+  @act_flag forwardsCompatible ≔ FALSE
+  end
+
+  event set_version_other /* Any version other than 1.0 enables forwards-compatible mode. */
+  refines set_version
+  any s v10
+  where
+  @grd_phase phase=unread
+  @grd_s s∈Stylesheet
+  @grd_v10 v10∈BOOL
+  @grd_is v10=FALSE
+  then
+  @act_phase phase ≔ forwards
+  @act_flag forwardsCompatible ≔ TRUE
+  end
+
+end
