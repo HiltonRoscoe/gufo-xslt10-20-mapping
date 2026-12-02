@@ -1,0 +1,20 @@
+context Xslt20Invocation /* Shallow carriers for XSLT 2.0 clause 2.3 invocation. Stylesheet is xslt10:Xslt20Stylesheet. Entry and Phase are machine state. They are not a copy of an OWL enumeration. No source-tree class is introduced. */
+
+sets
+  Stylesheet /* Individuals of xslt10:Xslt20Stylesheet. */
+  Entry /* namedTemplate, contextNode, or bothSupplied. Not an OWL class. */
+  Phase /* pending, started, or failed. Not an OWL class. */
+
+constants
+  namedTemplate
+  contextNode
+  bothSupplied
+  pending
+  started
+  failed
+
+axioms
+  @entries partition(Entry,{namedTemplate},{contextNode},{bothSupplied}) /* The edition requires a named template, a context node, or both. */
+  @phases partition(Phase,{pending},{started},{failed}) /* The three phases are distinct and exhaust Phase. */
+
+end

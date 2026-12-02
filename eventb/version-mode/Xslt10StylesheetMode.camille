@@ -1,0 +1,15 @@
+context Xslt10StylesheetMode /* Shallow carriers for XSLT 1.0 clause 2.2. Stylesheet is xslt10:Xslt10Stylesheet. Phase is machine state for the forwards-compatible mode and is not a gUFO class. No subclass or disjointness axiom is copied. */
+
+sets
+  Stylesheet /* Individuals of xslt10:Xslt10Stylesheet. */
+  Phase /* unread, plain, or forwards. Not an OWL class. */
+
+constants
+  unread
+  plain
+  forwards
+
+axioms
+  @phases partition(Phase,{unread},{plain},{forwards}) /* The three phases are distinct and exhaust Phase. */
+
+end

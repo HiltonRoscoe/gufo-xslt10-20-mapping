@@ -77,6 +77,8 @@ class FoundationalGateTest {
         for (Path file : reasoned) {
             var text = Files.readString(file, StandardCharsets.UTF_8);
             assertFalse(text.contains("w3id.org"), file.toString());
+            assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/eventb-coverage#"),
+                    file + " names the Event-B coverage vocabulary");
             for (String iri : importsOf(file)) {
                 for (String forbidden : FORBIDDEN) {
                     assertFalse(iri.equals(forbidden) || iri.startsWith(forbidden),

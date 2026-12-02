@@ -1,0 +1,27 @@
+machine StylesheetMode /* Abstract machine for XSLT 1.0 clause 2.2. Reading the version attribute leaves the stylesheet in plain mode or forwards-compatible mode. No OWL class types that reading, and the machine does not add one. */
+
+sees Xslt10StylesheetMode
+
+variables
+  phase /* Current mode phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unread
+  end
+
+  event set_version /* Clause 2.2. Version 1.0 is plain. Any other value enables forwards-compatible mode. The split is the concrete machine. */
+  any s v10
+  where
+  @grd_phase phase=unread
+  @grd_s s∈Stylesheet
+  @grd_v10 v10∈BOOL
+  then
+  @act_phase phase:∈{plain,forwards}
+  end
+
+end

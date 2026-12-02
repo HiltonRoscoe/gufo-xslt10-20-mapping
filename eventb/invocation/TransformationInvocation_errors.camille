@@ -1,0 +1,220 @@
+machine TransformationInvocation_errors /* Refines TransformationInvocation. invocationError is true exactly when the phase is failed. Each concrete event refines invoke. QNames are not carriers. */
+
+refines TransformationInvocation
+
+sees Xslt20Invocation
+
+variables
+  phase /* Retained from TransformationInvocation. */
+  invocationError /* Machine view of a dynamic error that stops the invocation. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_error invocationError∈BOOL
+  @glue phase=failed⇔invocationError=TRUE /* Gluing invariant. A failed invocation is exactly a raised dynamic error. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_error invocationError ≔ FALSE
+  end
+
+  event invoke_ok_named /* Named template only, and none of XTDE0040, XTDE0045, XTDE0047, XTDE0050, or XTDE0060 applies. Mode is not supplied, so XTDE0045 does not arise. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=namedTemplate
+  @grd_tm_ok templateMatches=TRUE
+  @grd_ms_ok modeSupplied=FALSE
+  @grd_rs_ok requiredSupplied=TRUE
+  @grd_tr_ok templateRequires=FALSE
+  then
+  @act_phase phase ≔ started
+  @act_err invocationError ≔ FALSE
+  end
+
+  event invoke_ok_context /* Context node and no named template. A supplied mode must match. XTDE0047 does not apply because no named template is supplied. templateMatches is true when no template name is supplied. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=contextNode
+  @grd_tm_ok templateMatches=TRUE
+  @grd_mm_ok modeMatches=TRUE
+  @grd_rs_ok requiredSupplied=TRUE
+  @grd_tr_ok templateRequires=FALSE
+  then
+  @act_phase phase ≔ started
+  @act_err invocationError ≔ FALSE
+  end
+
+  event invoke_ok_both /* Named template and context node. Mode is not supplied. The same clear-invocation conditions as the named-template case. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=bothSupplied
+  @grd_tm_ok templateMatches=TRUE
+  @grd_ms_ok modeSupplied=FALSE
+  @grd_rs_ok requiredSupplied=TRUE
+  @grd_tr_ok templateRequires=FALSE
+  then
+  @act_phase phase ≔ started
+  @act_err invocationError ≔ FALSE
+  end
+
+  event invoke_XTDE0040_named /* XTDE0040. A named template was supplied and its name does not match a template in the stylesheet. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=namedTemplate
+  @grd_bad templateMatches=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+  event invoke_XTDE0040_both /* XTDE0040. A named template was supplied together with a context node, and the template name does not match. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=bothSupplied
+  @grd_bad templateMatches=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+  event invoke_XTDE0045 /* XTDE0045. An initial mode other than the default was supplied and it does not match a mode in the stylesheet. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_ms_bad modeSupplied=TRUE
+  @grd_mm_bad modeMatches=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+  event invoke_XTDE0047_named /* XTDE0047. The invocation supplies both an initial mode and a named template. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=namedTemplate
+  @grd_ms_bad modeSupplied=TRUE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+  event invoke_XTDE0047_both /* XTDE0047. The invocation supplies both an initial mode and a named template, and also a context node. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_kind entry=bothSupplied
+  @grd_ms_bad modeSupplied=TRUE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+  event invoke_XTDE0050 /* XTDE0050. A visible stylesheet parameter is required and no value is supplied. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_bad requiredSupplied=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+  event invoke_XTDE0060 /* XTDE0060. The initial template declares a template parameter with required yes. */
+  refines invoke
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  @grd_bad templateRequires=TRUE
+  then
+  @act_phase phase ≔ failed
+  @act_err invocationError ≔ TRUE
+  end
+
+end
