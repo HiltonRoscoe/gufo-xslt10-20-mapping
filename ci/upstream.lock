@@ -7,5 +7,5 @@ gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9
 gufo-markup=424a418244af04f5bcc0f4f54560c5c493710d12
 # The three pins above are the archetype lock. The two below are the
 # citation vocabulary and the XSLT 3.0 owner this mapping reads.
-gufo-citation=86932e75c598a6fb8d0998c6cad8c98d72f4bdb5
+gufo-citation=61eb54e489d1f05b3e751d2a7948ab8c149354db
 gufo-xslt30=fb3db86aef7b8f7ea6243ddba17ce00bbc6c8b53
