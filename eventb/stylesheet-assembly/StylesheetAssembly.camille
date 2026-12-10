@@ -1,0 +1,26 @@
+machine StylesheetAssembly /* Abstract machine for XSLT 2.0 clause 2.3. The transformation is supplied with one stylesheet, and that stylesheet is assembled before use. The event is xslt10:Xslt20Transformation. The stylesheet individual stays distinct from the event. */
+
+sees Xslt20Assembly
+
+variables
+  phase /* Assembly phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event assemble /* Expand import and include from the principal stylesheet. The after-state is assembled. */
+  any s
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  then
+  @act_phase phase ≔ assembled
+  end
+
+end

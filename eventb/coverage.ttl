@@ -1,0 +1,547 @@
+@prefix xslt10: <https://hiltonroscoe.com/ns/gufo/xslt10#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences of the XSLT 1.0 and 2.0 mapping considered for Event-B.
+# Not part of the reasoned ontology. ontology/deltas.ttl does not import
+# this document or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+# The vocabulary is HiltonRoscoe/gufo-eventb-coverage. This file does not
+# copy it and does not import the closure document.
+
+<https://hiltonroscoe.com/ns/gufo/xslt10#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XSLT 1.0 and 2.0 Event-B coverage"@en ;
+    rdfs:comment "One row per Rodin element of a formalized sentence, and one row per sentence that stays recorded or in OWL."@en .
+
+xslt10:EventB-mode-stylesheet a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt10StylesheetMode.buc" ;
+    ebcov:rodinElement "Stylesheet" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. The Stylesheet set is the individuals of xslt10:Xslt10Stylesheet that the guard quantifies over. The mode is the phase, not that class. carrier: none."@en ;
+    rdfs:label "1.0-2.2 stylesheet carrier"@en .
+xslt10:EventB-mode-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt10StylesheetMode.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. Phase is machine state: unread, plain, or forwards. It is not a gUFO class. carrier: none."@en ;
+    rdfs:label "1.0-2.2 mode phase"@en .
+xslt10:EventB-mode-set-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StylesheetMode.bum" ;
+    ebcov:rodinElement "set_version" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "v10∈BOOL" ;
+    ebcov:action "phase:∈{plain,forwards}" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. Clause 2.2 enables forwards-compatible mode exactly when the version is not 1.0. The abstract event leaves that choice open between plain and forwards. Section 2.5 is the cross-reference for what the mode does, and this clause does not add that after-state."@en ;
+    rdfs:label "1.0-2.2 set version"@en .
+xslt10:EventB-mode-set-version-10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetMode_version.bum" ;
+    ebcov:rodinElement "set_version_10" ;
+    ebcov:refines "set_version" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "v10∈BOOL" ;
+    ebcov:guard "v10=TRUE" ;
+    ebcov:action "phase ≔ plain" ;
+    ebcov:action "forwardsCompatible ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. Version 1.0 selects plain. The concrete event refines set_version."@en ;
+    rdfs:label "1.0-2.2 set_version_10"@en .
+xslt10:EventB-mode-set-version-other a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetMode_version.bum" ;
+    ebcov:rodinElement "set_version_other" ;
+    ebcov:refines "set_version" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "v10∈BOOL" ;
+    ebcov:guard "v10=FALSE" ;
+    ebcov:action "phase ≔ forwards" ;
+    ebcov:action "forwardsCompatible ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. Any other version selects forwards. The concrete event refines set_version."@en ;
+    rdfs:label "1.0-2.2 set_version_other"@en .
+xslt10:EventB-mode-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetMode_version.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. The gluing invariant is phase = forwards exactly when forwardsCompatible is TRUE. Unread and plain both keep the flag false."@en ;
+    rdfs:label "1.0-2.2 mode gluing invariant"@en .
+xslt10:EventB-mode-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetMode_version.bum" ;
+    ebcov:rodinElement "forwardsCompatible" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version 1.0 leaves the mode plain and any other version leaves it forwards. forwardsCompatible is the machine variable for the mode. It is not an OWL class and not a second stylesheet."@en ;
+    rdfs:label "1.0-2.2 forwards-compatible flag"@en .
+xslt10:EventB-asm-stylesheet a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt20Assembly.buc" ;
+    ebcov:rodinElement "Stylesheet" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending stylesheet is assembled. The Stylesheet set is the individuals of xslt10:Xslt20Stylesheet that the guard quantifies over. The event and that stylesheet stay different individuals. The phase is the after-state. carrier: none."@en ;
+    rdfs:label "2.0-2.3 assembly stylesheet"@en .
+xslt10:EventB-asm-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt20Assembly.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending stylesheet is assembled. Phase is machine state: pending or assembled. It is not a gUFO class. carrier: none."@en ;
+    rdfs:label "2.0-2.3 assembly phase"@en .
+xslt10:EventB-asm-assemble a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StylesheetAssembly.bum" ;
+    ebcov:rodinElement "assemble" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:action "phase ≔ assembled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending stylesheet is assembled. Clause 2.3 assembles the stylesheet by expanding import and include from the principal module. The import graph itself is not a phase of this event."@en ;
+    rdfs:label "2.0-2.3 assemble"@en .
+xslt10:EventB-asm-assemble-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetAssembly_flag.bum" ;
+    ebcov:rodinElement "assemble" ;
+    ebcov:refines "assemble" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:action "phase ≔ assembled" ;
+    ebcov:action "assembledFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending stylesheet is assembled. The concrete event refines assemble and sets assembledFlag."@en ;
+    rdfs:label "2.0-2.3 assemble flag event"@en .
+xslt10:EventB-asm-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetAssembly_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending stylesheet is assembled. The gluing invariant is phase = assembled exactly when assembledFlag is TRUE."@en ;
+    rdfs:label "2.0-2.3 assembly gluing invariant"@en .
+xslt10:EventB-asm-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StylesheetAssembly_flag.bum" ;
+    ebcov:rodinElement "assembledFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending stylesheet is assembled. assembledFlag records that assembly has completed. It is not an OWL class."@en ;
+    rdfs:label "2.0-2.3 assembled flag"@en .
+xslt10:EventB-inv-stylesheet a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt20Invocation.buc" ;
+    ebcov:rodinElement "Stylesheet" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. The Stylesheet set is the individuals of xslt10:Xslt20Stylesheet that the guard quantifies over. An empty initial context remains allowed, so there is no source-tree carrier. carrier: none."@en ;
+    rdfs:label "2.0-2.3 invocation stylesheet"@en .
+xslt10:EventB-inv-entry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt20Invocation.buc" ;
+    ebcov:rodinElement "Entry" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Entry is machine state: namedTemplate, contextNode, or bothSupplied. It is not an OWL enumeration. carrier: none."@en ;
+    rdfs:label "2.0-2.3 invocation entry"@en .
+xslt10:EventB-inv-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xslt20Invocation.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Phase is machine state: pending, started, or failed. It is not a gUFO class. carrier: none."@en ;
+    rdfs:label "2.0-2.3 invocation phase"@en .
+xslt10:EventB-inv-invoke a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TransformationInvocation.bum" ;
+    ebcov:rodinElement "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:action "phase:∈{started,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Clause 2.3 treats the transformation as one process. XTDE0040, XTDE0045, XTDE0047, XTDE0050, and XTDE0060 are guards of the concrete events, not classes and not separate rows. A template name or a mode name is not a carrier."@en ;
+    rdfs:label "2.0-2.3 invoke"@en .
+xslt10:EventB-inv-invoke-ok-named a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_ok_named" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=namedTemplate" ;
+    ebcov:guard "templateMatches=TRUE" ;
+    ebcov:guard "modeSupplied=FALSE" ;
+    ebcov:guard "requiredSupplied=TRUE" ;
+    ebcov:guard "templateRequires=FALSE" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "invocationError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_ok_named refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_ok_named"@en .
+xslt10:EventB-inv-invoke-ok-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_ok_context" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=contextNode" ;
+    ebcov:guard "templateMatches=TRUE" ;
+    ebcov:guard "modeMatches=TRUE" ;
+    ebcov:guard "requiredSupplied=TRUE" ;
+    ebcov:guard "templateRequires=FALSE" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "invocationError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_ok_context refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_ok_context"@en .
+xslt10:EventB-inv-invoke-ok-both a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_ok_both" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=bothSupplied" ;
+    ebcov:guard "templateMatches=TRUE" ;
+    ebcov:guard "modeSupplied=FALSE" ;
+    ebcov:guard "requiredSupplied=TRUE" ;
+    ebcov:guard "templateRequires=FALSE" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "invocationError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_ok_both refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_ok_both"@en .
+xslt10:EventB-inv-invoke-XTDE0040-named a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0040_named" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=namedTemplate" ;
+    ebcov:guard "templateMatches=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0040_named refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0040_named"@en .
+xslt10:EventB-inv-invoke-XTDE0040-both a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0040_both" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=bothSupplied" ;
+    ebcov:guard "templateMatches=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0040_both refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0040_both"@en .
+xslt10:EventB-inv-invoke-XTDE0045 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0045" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "modeSupplied=TRUE" ;
+    ebcov:guard "modeMatches=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0045 refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0045"@en .
+xslt10:EventB-inv-invoke-XTDE0047-named a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0047_named" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=namedTemplate" ;
+    ebcov:guard "modeSupplied=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0047_named refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0047_named"@en .
+xslt10:EventB-inv-invoke-XTDE0047-both a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0047_both" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "entry=bothSupplied" ;
+    ebcov:guard "modeSupplied=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0047_both refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0047_both"@en .
+xslt10:EventB-inv-invoke-XTDE0050 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0050" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "requiredSupplied=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0050 refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0050"@en .
+xslt10:EventB-inv-invoke-XTDE0060 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invoke_XTDE0060" ;
+    ebcov:refines "invoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "s∈Stylesheet" ;
+    ebcov:guard "entry∈Entry" ;
+    ebcov:guard "templateMatches∈BOOL" ;
+    ebcov:guard "modeMatches∈BOOL" ;
+    ebcov:guard "modeSupplied∈BOOL" ;
+    ebcov:guard "requiredSupplied∈BOOL" ;
+    ebcov:guard "templateRequires∈BOOL" ;
+    ebcov:guard "templateRequires=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "invocationError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. Concrete event invoke_XTDE0060 refines invoke. When no template name is supplied, templateMatches stays true because XTDE0040 does not arise. When no mode is supplied, XTDE0045 does not arise."@en ;
+    rdfs:label "2.0-2.3 invoke_XTDE0060"@en .
+xslt10:EventB-inv-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. The gluing invariant is phase = failed exactly when invocationError is TRUE."@en ;
+    rdfs:label "2.0-2.3 invocation gluing invariant"@en .
+xslt10:EventB-inv-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransformationInvocation_errors.bum" ;
+    ebcov:rodinElement "invocationError" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Transition; claim: a pending invocation with a named template, a context node, or both either starts or fails. invocationError is the machine variable for a dynamic error that stops the invocation. It is not an OWL class, and the error codes are not its subjects."@en ;
+    rdfs:label "2.0-2.3 invocation error flag"@en .
+xslt10:EventB-1_0_1-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10Language ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Language; class: Classification; claim: subclass. Clause 1 defines the XSLT language of 16 November 1999. That language is a markup:FormalLanguage. The subclass stays in the OWL module."@en ;
+    rdfs:label "1.0-1 language"@en .
+xslt10:EventB-1_0_1-conflict a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xslt10:Xslt10Stylesheet ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Transformation; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Stylesheet; class: Conflict; claim: conflict 1. Clause 1 calls a transformation a stylesheet. The closure keeps xslt10:Xslt10Stylesheet disjoint from xslt10:Xslt10Transformation, so this development does not merge those classes."@en ;
+    rdfs:label "1.0-1 stylesheet and transformation"@en .
+xslt10:EventB-1_0_1-association a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xslt10:Xslt10Stylesheet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Stylesheet; class: Undetermined; claim: unresolved. Clause 1 does not specify how a stylesheet is associated with a document. A recommended mechanism is not a single after-state."@en ;
+    rdfs:label "1.0-1 stylesheet association"@en .
+xslt10:EventB-1_0_1-hooks a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 1 does not define a mechanism for the extension hooks, so that passage has no single after-state. The same clause names media types for a stylesheet document, which is neither a before-state nor an after-state."@en ;
+    rdfs:label "1.0-1 extension hooks"@en .
+xslt10:EventB-1_0_1-tree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1-tree" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Transformation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 1 builds one result tree from one source tree. Neither tree is a class in the closure of ontology/deltas.ttl. This ontology does not import https://hiltonroscoe.com/ns/gufo/xml#, and it does not treat the result as an XDM document node."@en ;
+    rdfs:label "1.0-1-tree result tree"@en .
+xslt10:EventB-1_0_1-focus a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1-tree" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Transformation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. Clause 1 changes the current node and the current node list while an instruction runs, then restores them. That node is an XPath 1.0 value. This ontology does not import https://hiltonroscoe.com/ns/gufo/xpath10#."@en ;
+    rdfs:label "1.0-1-tree current node"@en .
+xslt10:EventB-1_0_1-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-1-tree" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Transformation; carrier: none; class: Undetermined; claim: unresolved. Clause 1 says more than one template rule may match and that only one is applied, and it leaves which rule is chosen to the conflict-resolution section. This clause does not choose the rule."@en ;
+    rdfs:label "1.0-1-tree template rule choice"@en .
+xslt10:EventB-1_0_2_2-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10Stylesheet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Stylesheet; class: Shape; claim: order. Clause 2.2 lists the top-level children of the stylesheet element. They are present together. Their order is not significant except for import and error recovery. The shape is not a phase."@en ;
+    rdfs:label "1.0-2.2 top-level children"@en .
+xslt10:EventB-1_0_2_2-extension a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10Stylesheet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Stylesheet; class: Classification; claim: functional. Clause 2.2 says a top-level element outside the XSLT namespace must not change the behavior of the defined elements and functions. That constraint is state-independent."@en ;
+    rdfs:label "1.0-2.2 extension children"@en .
+xslt10:EventB-1_0_2_6_2-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10Import ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Import; class: Shape; claim: order. Clause 2.6.2 builds an import tree of stylesheets that are present together and ranks them by a post-order traversal. Higher import precedence wins. The import graph is not a phase."@en ;
+    rdfs:label "1.0-2.6.2 import tree"@en .
+xslt10:EventB-1_0_2_6_2-cycle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-2.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10Import ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Import; class: Shape; claim: cycle. Clause 2.6.2 says it is an error for a stylesheet to import itself directly or indirectly. That is a cycle among co-existing stylesheets, not a phase."@en ;
+    rdfs:label "1.0-2.6.2 self-import"@en .
+xslt10:EventB-1_0_7_6_2-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-7.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10AttributeValueTemplate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10AttributeValueTemplate; class: Shape; claim: order. Clause 7.6.2 alternates fixed text and expressions inside one attribute value. Those parts are present together. The shape is not a phase."@en ;
+    rdfs:label "1.0-7.6.2 attribute value parts"@en .
+xslt10:EventB-1_0_7_6_2-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-7.6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xslt10:Xslt10AttributeValueTemplate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10AttributeValueTemplate; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. Clause 7.6.2 replaces an expression by the string value of evaluating it. The expression and that string are XPath 1.0 values. This ontology does not import https://hiltonroscoe.com/ns/gufo/xpath10#. An unmatched brace disables that instantiation. The condition stays on this passage."@en ;
+    rdfs:label "1.0-7.6.2 expression value"@en .
+xslt10:EventB-1_0_11_1-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-11.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt10Variable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Variable; class: Classification; claim: functional. Clause 11.1 binds a variable to a result tree fragment or to a string, number, boolean, or node-set. The binding is what the variable is. Those value types are not classes in the closure, so they are not carriers."@en ;
+    rdfs:label "1.0-11.1 variable binding"@en .
+xslt10:EventB-1_0_11_1-copy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-11.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xslt10:Xslt10Variable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Variable; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 11.1 says copying a result tree fragment adds the children of its root to the result tree. Those nodes are not a class in the closure. This ontology does not import https://hiltonroscoe.com/ns/gufo/xml#."@en ;
+    rdfs:label "1.0-11.1 fragment copy"@en .
+xslt10:EventB-1_0_15-fallback a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-15" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt10Fallback; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 15 instantiates fallback content when the processor performs fallback, and that instantiation builds result-tree content. The content is not a class in the closure. This ontology does not import https://hiltonroscoe.com/ns/gufo/xml#. When fallback is required and no fallback child exists, the clause signals an error. That condition is the same passage. The fallback class stays an abstract individual."@en ;
+    rdfs:label "1.0-15 fallback"@en .
+xslt10:EventB-1_0_15-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0-15" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. Clause 15 defines element-available and function-available by expanding a QName. That name is a Namespaces in XML construct. This ontology does not import https://hiltonroscoe.com/ns/gufo/xmlns#. The boolean result is not its own event."@en ;
+    rdfs:label "1.0-15 availability functions"@en .
+xslt10:EventB-2_0_1_1-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt20Language ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Language; class: Classification; claim: subclass. Clause 1.1 defines the XSLT 2.0 language stated by the Second Edition of 30 March 2021. That language is a markup:FormalLanguage. The subclass stays in the OWL module."@en ;
+    rdfs:label "2.0-1.1 language"@en .
+xslt10:EventB-2_0_trees a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-1.1" ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 1.1 transforms zero or more source trees into one or more result trees and places their structure in the data model. Clause 2.3 also obtains further documents as document nodes. This ontology does not import https://hiltonroscoe.com/ns/gufo/xdm#, and it does not treat those values as an XDM 3.1 sequence."@en ;
+    rdfs:label "2.0 trees and documents"@en .
+xslt10:EventB-2_0_2_3-undetermined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Transformation; carrier: none; class: Undetermined; claim: unresolved. Clause 2.3 says the way the base output URI is established is implementation-defined, and the set of documents available to the stylesheet is implementation-dependent. Neither passage has a single after-state."@en ;
+    rdfs:label "2.0-2.3 implementation-defined inputs"@en .
+xslt10:EventB-2_0_3-modules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt20Stylesheet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Stylesheet; class: Shape; claim: order. Clause 3 says a stylesheet is one or more stylesheet modules, present together as parts of that stylesheet. The list of modules is not a phase. The module element is not a carrier of this sentence."@en ;
+    rdfs:label "2.0-3 stylesheet modules"@en .
+xslt10:EventB-xslt30-unimported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-3.6" ;
+    ebcov:clauseNumber "2.0-3.10.3" ;
+    ebcov:clauseNumber "3.0-3.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xslt30#. Clauses 2.0-3.6, 2.0-3.10.3, and 3.0-3.5 are addressed by classes declared only in https://hiltonroscoe.com/ns/gufo/xslt30#. No file in this repository imports that ontology. Clause 3.6 states the version attribute, the backwards-compatible processing required of a 1.0 principal module, and forwards-compatible processing when the version is greater than 2.0. Clause 3.10.3 states import precedence, the import tree, and the self-import error. Clause 3.5 names a package, and the pinned editions define no package. Those sentences stay unformalized."@en ;
+    rdfs:label "XSLT 3.0 classes not imported"@en .
+xslt10:EventB-2_0_5_6-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-5.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt20AttributeValueTemplate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20AttributeValueTemplate; class: Shape; claim: order. Clause 5.6 alternates fixed parts and variable parts of one attribute value template. The parts are present together. The shape is not a phase."@en ;
+    rdfs:label "2.0-5.6 attribute value parts"@en .
+xslt10:EventB-2_0_5_6-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-5.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xslt10:Xslt20AttributeValueTemplate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20AttributeValueTemplate; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath20#. Clause 5.6 evaluates each variable part as an XPath 2.0 expression and converts it to a string, including the backwards-compatible conversion that keeps only the first item. This ontology does not import https://hiltonroscoe.com/ns/gufo/xpath20#. XTSE0350 and XTSE0370 disable that evaluation when a brace is unmatched. They stay on this passage."@en ;
+    rdfs:label "2.0-5.6 effective value"@en .
+xslt10:EventB-2_0_9_1-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-9.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xslt10:Xslt20Variable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Variable; class: Classification; claim: cardinality. Clause 9.1 says that when the select attribute is present the sequence constructor is empty. That cardinality has no before-state and no after-state."@en ;
+    rdfs:label "2.0-9.1 select cardinality"@en .
+xslt10:EventB-2_0_9_1-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-9.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xslt10:Xslt20Variable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Variable; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 9.1 computes the supplied value as a sequence of nodes and atomic values under the data model cited by this edition. This ontology does not import https://hiltonroscoe.com/ns/gufo/xdm#, and that value is not an XDM 3.1 sequence. XTTE0570 is the type error when conversion to the required type fails. The error stays on this passage."@en ;
+    rdfs:label "2.0-9.1 supplied value"@en .
+xslt10:EventB-2_0_18_2_3-fallback a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.0-18.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xslt10#Xslt20Fallback; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 18.2.3 returns the sequence-constructor result when fallback is performed and an empty sequence when it is not. The value is the sequence of nodes and atomic values from clause 9, not an XDM 3.1 sequence. This ontology does not import https://hiltonroscoe.com/ns/gufo/xdm#. XTDE1450 signals an error when fallback is performed for an unrecognized extension instruction that has no fallback child. That condition is the same passage. The fallback class stays an abstract individual."@en ;
+    rdfs:label "2.0-18.2.3 fallback"@en .

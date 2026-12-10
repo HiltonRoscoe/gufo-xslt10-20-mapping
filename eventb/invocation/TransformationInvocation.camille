@@ -1,0 +1,32 @@
+machine TransformationInvocation /* Abstract machine for XSLT 2.0 clause 2.3. The event is xslt10:Xslt20Transformation. An entry is a named template, a context node, or both. The invocation starts or fails. The result sequence is not a variable. */
+
+sees Xslt20Invocation
+
+variables
+  phase /* Invocation phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event invoke /* Clause 2.3. Enabled only from pending, and only for an entry the edition allows. The outcome is started or failed. */
+  any s entry templateMatches modeMatches modeSupplied requiredSupplied templateRequires
+  where
+  @grd_phase phase=pending
+  @grd_s s∈Stylesheet
+  @grd_entry entry∈Entry
+  @grd_tm templateMatches∈BOOL
+  @grd_mm modeMatches∈BOOL
+  @grd_ms modeSupplied∈BOOL
+  @grd_rs requiredSupplied∈BOOL
+  @grd_tr templateRequires∈BOOL
+  then
+  @act_phase phase:∈{started,failed}
+  end
+
+end

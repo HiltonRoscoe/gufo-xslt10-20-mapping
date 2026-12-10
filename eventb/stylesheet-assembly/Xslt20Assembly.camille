@@ -1,0 +1,14 @@
+context Xslt20Assembly /* Shallow carriers for XSLT 2.0 clause 2.3 assembly. Stylesheet is xslt10:Xslt20Stylesheet. Phase is machine state and is not a gUFO class. Import order is not a carrier set. */
+
+sets
+  Stylesheet /* Individuals of xslt10:Xslt20Stylesheet. */
+  Phase /* pending or assembled. Not an OWL class. */
+
+constants
+  pending
+  assembled
+
+axioms
+  @phases partition(Phase,{pending},{assembled}) /* The two phases are distinct and exhaust Phase. */
+
+end
