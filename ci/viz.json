@@ -1,0 +1,9 @@
+{
+  "title": "gufo-xslt10-20-mapping",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "deltas": "deltas.ttl",
+    "same-construct": "same-construct.ttl"
+  }
+}
